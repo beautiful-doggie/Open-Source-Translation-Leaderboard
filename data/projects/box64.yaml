@@ -1,0 +1,22 @@
+schema_version: 1
+id: box64
+name: Box64
+category: linux-user-translation
+inclusion_status: first-wave
+maintenance_status: active
+guest_isa:
+  - x86-64
+host_isa: rv64
+runtime_modes:
+  - linux-user-dynamic-translation
+license: 待核实
+upstream:
+  repository: https://github.com/ptitSeb/box64
+  documentation: https://github.com/ptitSeb/box64
+  compatibility_database: null
+last_checked: "2026-12-17"
+k1_stage: 未开始
+k3_stage: 未开始
+notes: 首批正式实测候选；按 x86-64 用户态场景验证。
+sources:
+  - https://github.com/ptitSeb/box64

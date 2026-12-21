@@ -1,0 +1,24 @@
+schema_version: 1
+id: felix86
+name: Felix86
+category: linux-user-translation
+inclusion_status: first-wave
+maintenance_status: active
+guest_isa:
+  - x86
+  - x86-64
+host_isa: rv64
+runtime_modes:
+  - linux-user-jit
+license: 待核实
+upstream:
+  repository: https://github.com/OFFTKP/felix86
+  documentation: https://github.com/OFFTKP/felix86
+  compatibility_database: https://github.com/felix86-emu/compatibility-list
+last_checked: "2026-12-17"
+k1_stage: 未开始
+k3_stage: 未开始
+notes: 首批正式实测候选；x86 与 x86-64 分项记录，K1 与 K3 分别核对扩展要求。
+sources:
+  - https://github.com/OFFTKP/felix86
+  - https://github.com/felix86-emu/compatibility-list

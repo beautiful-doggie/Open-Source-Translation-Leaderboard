@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spacemit.example/schemas/project.schema.json",
+  "title": "Leaderboard project profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "category",
+    "inclusion_status",
+    "maintenance_status",
+    "guest_isa",
+    "host_isa",
+    "runtime_modes",
+    "license",
+    "upstream",
+    "last_checked",
+    "k1_stage",
+    "k3_stage",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "linux-user-translation",
+        "independent-system"
+      ]
+    },
+    "inclusion_status": {
+      "enum": [
+        "first-wave",
+        "observation"
+      ]
+    },
+    "maintenance_status": {
+      "enum": [
+        "active",
+        "low-frequency",
+        "inactive",
+        "research-prototype",
+        "unknown"
+      ]
+    },
+    "guest_isa": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "x86-64",
+          "x86",
+          "aarch64"
+        ]
+      }
+    },
+    "host_isa": {
+      "const": "rv64"
+    },
+    "runtime_modes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "linux-user-dynamic-translation",
+          "linux-user-jit",
+          "linux-user-jit-interpreter",
+          "linux-user-static-dynamic-translation",
+          "windows-uefi"
+        ]
+      }
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "upstream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "format": "uri"
+        },
+        "documentation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "compatibility_database": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      }
+    },
+    "last_checked": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "k1_stage": {
+      "enum": [
+        "未开始",
+        "硬件条件不符",
+        "构建失败",
+        "构建成功",
+        "Smoke 通过",
+        "正式测试",
+        "待复核"
+      ]
+    },
+    "k3_stage": {
+      "enum": [
+        "未开始",
+        "硬件条件不符",
+        "构建失败",
+        "构建成功",
+        "Smoke 通过",
+        "正式测试",
+        "待复核"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    }
+  }
+}

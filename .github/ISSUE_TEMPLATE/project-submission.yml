@@ -1,0 +1,48 @@
+name: 项目资料提交或更正
+description: 提交新的候选项目，或更正现有项目档案
+title: "[项目] "
+labels:
+  - project
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请提供可核对的官方来源。候选项目提交不代表榜单实测通过。
+  - type: input
+    id: project_name
+    attributes:
+      label: 项目名称
+      placeholder: 例如 Box64
+    validations:
+      required: true
+  - type: input
+    id: upstream_url
+    attributes:
+      label: 官方仓库
+      placeholder: https://github.com/...
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 项目类别
+      options:
+        - Linux 用户态转译
+        - 独立系统或 Windows/UEFI 方案
+        - 其他，请说明
+    validations:
+      required: true
+  - type: input
+    id: direction
+    attributes:
+      label: guest ISA 与主机 ISA
+      placeholder: 例如 x86-64 → RV64
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 资料依据
+      description: 填写 README、Release、Issue、文档或测试链接，并说明待核实项。
+    validations:
+      required: true

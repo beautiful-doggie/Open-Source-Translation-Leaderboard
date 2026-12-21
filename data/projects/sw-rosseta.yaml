@@ -1,0 +1,22 @@
+schema_version: 1
+id: sw-rosseta
+name: SW Rosetta
+category: linux-user-translation
+inclusion_status: first-wave
+maintenance_status: unknown
+guest_isa:
+  - x86
+host_isa: rv64
+runtime_modes:
+  - linux-user-static-dynamic-translation
+license: 待核实
+upstream:
+  repository: https://github.com/abadr99/sw_rosseta
+  documentation: https://github.com/abadr99/sw_rosseta
+  compatibility_database: null
+last_checked: "2026-12-17"
+k1_stage: 未开始
+k3_stage: 未开始
+notes: 先确认上游回归测试、静态/动态模式及转换产物能否在 K1/K3 上原生执行。
+sources:
+  - https://github.com/abadr99/sw_rosseta

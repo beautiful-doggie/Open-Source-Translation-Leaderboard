@@ -1,0 +1,19 @@
+schema_version: 1
+id: k1-example-001
+platform_id: k1
+board: 待填写
+chip: SpacemiT K1
+firmware: 待填写
+boot_mode: 待填写
+distribution: 待填写
+kernel: 待填写
+rootfs: 待填写
+cpu_extensions:
+  - 待填写
+memory_gib: 16
+toolchain:
+  compiler: 待填写
+  libc: 待填写
+  runtime_dependencies: []
+recorded_by: 待填写
+recorded_at: "2026-12-19"

@@ -1,0 +1,22 @@
+schema_version: 1
+id: craft64
+name: CRaft64
+category: linux-user-translation
+inclusion_status: first-wave
+maintenance_status: active
+guest_isa:
+  - aarch64
+host_isa: rv64
+runtime_modes:
+  - linux-user-jit-interpreter
+license: 待核实
+upstream:
+  repository: https://github.com/Kingfish404/craft64
+  documentation: https://github.com/Kingfish404/craft64
+  compatibility_database: null
+last_checked: "2026-12-17"
+k1_stage: 未开始
+k3_stage: 未开始
+notes: 首批复核和实测候选；AArch64 → RV64 单独成赛道。
+sources:
+  - https://github.com/Kingfish404/craft64

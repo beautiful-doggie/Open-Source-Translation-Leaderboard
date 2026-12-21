@@ -1,0 +1,58 @@
+name: 测试结果提交
+description: 提交真实 K1/K3 板端的测试结果
+title: "[结果] "
+labels:
+  - result
+body:
+  - type: markdown
+    attributes:
+      value: |
+        外部开发者提交的结果默认标记为“待核验”。请使用上游已有测试程序，并保留可复现证据。
+  - type: input
+    id: project
+    attributes:
+      label: 项目与版本
+      placeholder: 例如 Box64 commit abc1234
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 平台
+      options:
+        - K1
+        - K3
+    validations:
+      required: true
+  - type: dropdown
+    id: test_type
+    attributes:
+      label: 测试类型
+      options:
+        - Smoke
+        - 兼容性
+        - 性能
+        - 稳定性
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 测试环境
+      description: 板卡、固件、系统、内核、CPU 扩展、内存、编译器、libc 和依赖。
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: 测试程序与命令
+      description: 写明上游测试来源、固定版本、输入、执行命令、重复次数和预期结果。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 结果与证据
+      description: 填写结果摘要、稳定链接、SHA-256 和关联上游 Issue/PR。
+    validations:
+      required: true

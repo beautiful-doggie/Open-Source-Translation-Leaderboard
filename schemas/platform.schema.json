@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spacemit.example/schemas/platform.schema.json",
+  "title": "Leaderboard target platform",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "chip_family",
+    "host_isa",
+    "status",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chip_family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "host_isa": {
+      "const": "rv64"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "reserved",
+        "deprecated"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

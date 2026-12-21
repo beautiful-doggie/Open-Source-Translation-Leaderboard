@@ -1,0 +1,7 @@
+schema_version: 1
+id: k3
+name: SpacemiT K3
+chip_family: K3
+host_isa: rv64
+status: active
+notes: 板卡、固件、系统、内核、CPU 扩展和内存配置由 data/environments/ 下的独立环境记录描述。

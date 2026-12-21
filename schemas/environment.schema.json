@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spacemit.example/schemas/environment.schema.json",
+  "title": "Leaderboard test environment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "platform_id",
+    "board",
+    "chip",
+    "firmware",
+    "boot_mode",
+    "distribution",
+    "kernel",
+    "rootfs",
+    "cpu_extensions",
+    "memory_gib",
+    "toolchain",
+    "recorded_by",
+    "recorded_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "platform_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "board": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chip": {
+      "type": "string",
+      "minLength": 1
+    },
+    "firmware": {
+      "type": "string",
+      "minLength": 1
+    },
+    "boot_mode": {
+      "type": "string",
+      "minLength": 1
+    },
+    "distribution": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kernel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rootfs": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cpu_extensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "memory_gib": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "toolchain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "compiler",
+        "libc",
+        "runtime_dependencies"
+      ],
+      "properties": {
+        "compiler": {
+          "type": "string",
+          "minLength": 1
+        },
+        "libc": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runtime_dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "recorded_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recorded_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    }
+  }
+}

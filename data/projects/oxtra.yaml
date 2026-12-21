@@ -1,0 +1,22 @@
+schema_version: 1
+id: oxtra
+name: oxtra
+category: linux-user-translation
+inclusion_status: observation
+maintenance_status: inactive
+guest_isa:
+  - x86-64
+host_isa: rv64
+runtime_modes:
+  - linux-user-dynamic-translation
+license: 待核实
+upstream:
+  repository: https://github.com/oxtra/oxtra
+  documentation: https://github.com/oxtra/oxtra
+  compatibility_database: null
+last_checked: "2026-12-17"
+k1_stage: 未开始
+k3_stage: 未开始
+notes: 观察项；上游当前不再积极维护，仅支持有限指令和静态链接程序。
+sources:
+  - https://github.com/oxtra/oxtra

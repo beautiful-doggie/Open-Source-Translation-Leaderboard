@@ -1,0 +1,13 @@
+schema_version: 1
+id: x86-64-smoke
+version: 0.1.0
+status: draft
+guest_isa: x86-64
+upstream_first: true
+workloads:
+  - id: upstream-smoke
+    source_repository: https://github.com/upstream/project
+    upstream_ref: 待填写
+    expected_outcome: 待填写
+    license: 待核实
+notes: 复制后填写固定版本、预期结果和许可证。

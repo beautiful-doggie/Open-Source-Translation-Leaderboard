@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spacemit.example/schemas/result.schema.json",
+  "title": "Leaderboard test result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "project_id",
+    "platform_id",
+    "environment_id",
+    "suite_id",
+    "suite_version",
+    "project_version",
+    "test_type",
+    "guest_isa",
+    "outcome",
+    "command",
+    "tested_at",
+    "tester",
+    "repeat_count",
+    "source_level",
+    "review_status",
+    "summary",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "platform_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "environment_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "suite_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "suite_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_type": {
+      "enum": [
+        "smoke",
+        "compatibility",
+        "performance",
+        "stability"
+      ]
+    },
+    "guest_isa": {
+      "enum": [
+        "x86-64",
+        "x86",
+        "aarch64"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "pass",
+        "partial",
+        "fail",
+        "blocked",
+        "untested"
+      ]
+    },
+    "command": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tested_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "tester": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repeat_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_level": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "review_status": {
+      "enum": [
+        "待核验",
+        "已核验"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "url",
+          "sha256"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "log",
+              "results",
+              "screenshot",
+              "artifact",
+              "upstream-link"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source_level": {
+            "const": "C"
+          }
+        },
+        "required": [
+          "source_level"
+        ]
+      },
+      "then": {
+        "properties": {
+          "review_status": {
+            "const": "已核验"
+          }
+        }
+      }
+    }
+  ]
+}
