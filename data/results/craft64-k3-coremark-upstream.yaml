@@ -1,0 +1,31 @@
+schema_version: 1
+id: craft64-k3-coremark-upstream
+project_id: craft64
+platform_id: k3
+environment_id: k3-craft64-upstream
+suite_id: craft64-aarch64-upstream
+suite_version: c5f00583
+project_version: c5f00583259f782a2a4b86e96718df333f25b247
+test_type: performance
+guest_isa: aarch64
+outcome: pass
+command: 上游命令：make coremark-test；固定 2K performance seeds，默认校准至至少 10 秒并校验 CRC。原始执行命令和完整日志未随公开文档提供。
+tested_at: "2026-12-21"
+tester: CRaft64 上游 benchmark 文档（公开资料）
+repeat_count: 3
+source_level: D
+review_status: 待核验
+summary: 上游公开 SpacemiT K3 translated CoreMark 为 10,304.45 iter/s，native RV64 为 13,731.02 iter/s，约为 native 的 75.0%；本仓库尚未在 K3 复测，tested_at 仅表示本次文档核查日期。
+metrics:
+  board: SpacemiT K3
+  translated_iter_per_s: 10304.45
+  native_iter_per_s: 13731.02
+  percent_native: 75.0
+  vs_qemu: 4.17
+evidence:
+  - kind: results
+    url: https://raw.githubusercontent.com/Kingfish404/craft64/c5f00583259f782a2a4b86e96718df333f25b247/docs/testing/benchmarks.md
+    sha256: 26249085d19971d6aceee2e2d0313fab7758f22cba942dad3ff59cd262b5d771
+  - kind: upstream-link
+    url: https://raw.githubusercontent.com/Kingfish404/craft64/c5f00583259f782a2a4b86e96718df333f25b247/docs/testing/rv64-kit.md
+    sha256: c60ca7e632206d809242a367dd19113bdbca99246ceff39627c29e011b503ed1

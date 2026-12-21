@@ -9,14 +9,14 @@ guest_isa:
 host_isa: rv64
 runtime_modes:
   - linux-user-jit-interpreter
-license: 待核实
+license: MIT
 upstream:
   repository: https://github.com/Kingfish404/craft64
   documentation: https://github.com/Kingfish404/craft64
   compatibility_database: null
-last_checked: "2026-12-17"
+last_checked: "2026-12-21"
 k1_stage: 未开始
 k3_stage: 未开始
-notes: 首批复核和实测候选；AArch64 → RV64 单独成赛道。
+notes: 首批复核和实测候选；上游公开 K1/K3 环境说明及 CoreMark、Embench-IoT、UnixBench 结果，AArch64 → RV64 单独成赛道；本仓库记录为上游公开资料，不等同于进迭时空复测。
 sources:
   - https://github.com/Kingfish404/craft64

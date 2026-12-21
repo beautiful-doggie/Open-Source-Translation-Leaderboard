@@ -1,0 +1,33 @@
+schema_version: 1
+id: craft64-k3-unixbench-upstream
+project_id: craft64
+platform_id: k3
+environment_id: k3-craft64-upstream
+suite_id: craft64-aarch64-upstream
+suite_version: c5f00583
+project_version: c5f00583259f782a2a4b86e96718df333f25b247
+test_type: performance
+guest_isa: aarch64
+outcome: pass
+command: 上游命令：./tests/bench/rv64-suite.py --host <user@rv64-host> --suites unixbench；使用 UnixBench v6.0.1，固定 -O3 -ffast-math -std=gnu89。原始执行命令和完整日志未随公开文档提供。
+tested_at: "2026-12-21"
+tester: CRaft64 上游 benchmark 文档（公开资料）
+repeat_count: 3
+source_level: D
+review_status: 待核验
+summary: 上游公开 SpacemiT K3 UnixBench 1C Common9/Binary10/System12 指标为 433.6/334.5/208.8；对应 native RV64 为 702.8/620.5，未对所有 12 项给出同一可比 native System12 列。本仓库尚未在 K3 复测，tested_at 仅表示本次文档核查日期。
+metrics:
+  board: SpacemiT K3
+  copies: 1
+  common9_index: 433.6
+  binary10_index: 334.5
+  system12_index: 208.8
+  native_common9_index: 702.8
+  native_binary10_index: 620.5
+evidence:
+  - kind: results
+    url: https://raw.githubusercontent.com/Kingfish404/craft64/c5f00583259f782a2a4b86e96718df333f25b247/docs/testing/benchmarks.md
+    sha256: 26249085d19971d6aceee2e2d0313fab7758f22cba942dad3ff59cd262b5d771
+  - kind: upstream-link
+    url: https://raw.githubusercontent.com/Kingfish404/craft64/c5f00583259f782a2a4b86e96718df333f25b247/docs/testing/rv64-kit.md
+    sha256: c60ca7e632206d809242a367dd19113bdbca99246ceff39627c29e011b503ed1

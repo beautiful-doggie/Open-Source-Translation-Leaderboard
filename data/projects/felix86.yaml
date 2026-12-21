@@ -10,15 +10,15 @@ guest_isa:
 host_isa: rv64
 runtime_modes:
   - linux-user-jit
-license: 待核实
+license: MIT
 upstream:
-  repository: https://github.com/OFFTKP/felix86
-  documentation: https://github.com/OFFTKP/felix86
+  repository: https://github.com/felix86-emu/felix86
+  documentation: https://github.com/felix86-emu/felix86
   compatibility_database: https://github.com/felix86-emu/compatibility-list
-last_checked: "2026-12-17"
+last_checked: "2026-12-21"
 k1_stage: 未开始
 k3_stage: 未开始
-notes: 首批正式实测候选；x86 与 x86-64 分项记录，K1 与 K3 分别核对扩展要求。
+notes: 首批正式实测候选；上游提供 RISC-V 构建配置和 FEX/单元测试，x86 与 x86-64 分项记录，K1 与 K3 板端结果仍待进迭时空或社区复测。
 sources:
-  - https://github.com/OFFTKP/felix86
+  - https://github.com/felix86-emu/felix86
   - https://github.com/felix86-emu/compatibility-list

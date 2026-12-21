@@ -1,0 +1,26 @@
+schema_version: 1
+id: k3-craft64-upstream
+platform_id: k3
+board: SpacemiT K3 Pico ITX（上游公开基准环境）
+chip: X100，8 核（CPU 0-7）
+firmware: 上游文档未注明
+boot_mode: Linux 原生启动；固件模式未注明
+distribution: 上游文档未注明
+kernel: Linux 6.18.3-generic（PREEMPT_DYNAMIC，4 KiB pages）
+rootfs: 上游文档未注明
+cpu_extensions:
+  - RVA23
+  - Zba
+  - Zbb
+  - Zbs
+  - Zicond
+  - RVV 1.0
+  - VLEN=256
+memory_gib: 31
+toolchain:
+  compiler: GCC 15 native release build
+  libc: LP64D
+  runtime_dependencies:
+    - qemu-aarch64 10.2.1 作为 AArch64 guest 参考
+recorded_by: CRaft64 上游 benchmark 文档
+recorded_at: "2026-12-21"

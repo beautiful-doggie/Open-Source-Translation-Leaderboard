@@ -1,47 +1,40 @@
-# SpacemiT 开源转译天梯榜
+# 进迭时空开源转译天梯榜
 
-本仓库持续记录开源转译软件在 SpacemiT K1、K3 等真实 RISC-V 硬件上的兼容性、性能、稳定性和平台适配进展。各转译软件代码继续由其上游仓库维护；本仓库只维护项目档案、测试规则、测试资产引用、结构化结果和证据。
+进迭时空建设并维护本仓库，收录面向 RISC-V 的开源转译软件档案，以及它们在进迭时空 K1、K3 上的测试环境、测试集、结果和证据。软件源码和上游测试由各自项目维护；本仓库负责整理项目资料与可追溯的测试记录。
 
+## 收录的软件
 
-## 核心原则
+| 软件 | 来宾 ISA → 主机 ISA | 运行形态 | 收录状态 | 上游维护状态 | 上游 |
+| --- | --- | --- | --- | --- | --- |
+| [Felix86](https://github.com/felix86-emu/felix86) | x86、x86-64 → RV64 | Linux 用户态 JIT | 首批收录 | 活跃 | [仓库](https://github.com/felix86-emu/felix86) · [兼容性列表](https://github.com/felix86-emu/compatibility-list) |
+| [Box64](https://github.com/ptitSeb/box64) | x86-64 → RV64 | Linux 用户态动态转译 | 首批收录 | 活跃 | [仓库](https://github.com/ptitSeb/box64) |
+| [CRaft64](https://github.com/Kingfish404/craft64) | AArch64 → RV64 | Linux 用户态 JIT 与解释器 | 首批收录 | 活跃 | [仓库](https://github.com/Kingfish404/craft64) |
 
-- 结果必须来自真实 K1/K3 硬件，模拟 RISC-V 硬件不能代替板端测试。
-- 优先级使用上游已有回归测试、自测程序和 benchmark，不重复维护核心测试程序。
-- K1 与 K3 分别建档和比较；不同环境、版本或运行模式不混排。
-- 每条结果都保留版本、环境、命令、重复次数、原始证据和校验值。
+软件名称、来宾与主机 ISA、运行形态、收录状态、上游维护状态及上游链接均按各项目档案整理，档案和最近核查日期见 [`data/projects/`](data/projects/)。K1、K3 的进迭时空板端复测仍待开展；仓库已单独录入 CRaft64 上游公开的 K3 结果，来源等级为 D（公开资料），不等同于进迭时空官方复测。
 
-## 项目文档
+## 已录入的上游公开结果
 
-- [项目范围](docs/scope.md)：首期项目、评价维度、测试来源和排除项。
-- [测试方法](docs/methodology.md)：上游优先原则、阶段推进和比较资格。
-- [数据治理](docs/data-governance.md)：来源等级、审核状态、证据与更正规则。
-- [维护者协作](docs/maintainer-collaboration.md)：低负担协作方式。
-- [候选项目调研](docs/research/candidates-and-inclusion.md)：最终候选清单和纳入规则。
-- [K1/K3 验证清单](docs/validation/k1-k3-checklists.md)：首批项目的逐项测试准备。
+CRaft64 上游在 SpacemiT K3 上公开了 CoreMark、Embench-IoT 和 UnixBench 数据。对应记录位于 [`data/results/`](data/results/)，并链接到固定 commit 的上游 benchmark 文档；这些数据用于建立可复核的起点，不作为进迭时空官方实测结论。
 
-## 仓库结构
+## 仓库内容
 
-```text
-docs/                     项目策划、规则和调研
-data/projects/            项目和上游仓库档案
-data/platforms/           K1/K3 平台定义
-data/environments/        板卡、系统、内核和工具链环境记录
-data/suites/              版本化测试集定义
-data/results/             每条测试结果一个 YAML 文件
-data/evidence/            证据清单、下载地址和 SHA-256
-schemas/                  数据结构定义
-workloads/                上游测试引用、执行配置和必要适配
-scripts/                  数据校验与后续汇总/站点构建工具
-tests/                    校验器与 Schema 自动化测试
-.github/                  Issue、PR 模板和 CI 工作流
-```
+- [`data/projects/`](data/projects/)：进迭时空维护的软件档案、支持的来宾 ISA、运行形态及上游来源。
+- [`data/platforms/`](data/platforms/)：K1、K3 平台定义。
+- [`data/environments/`](data/environments/)：板卡、系统、内核和工具链环境记录；已登记 CRaft64 上游公开的 K3 环境，K1 完整环境仍待补充。
+- [`data/suites/`](data/suites/)：版本化测试集定义；已登记三项目上游测试入口。
+- [`data/results/`](data/results/)：逐条保存的结构化测试结果；当前包含 CRaft64 上游公开结果，进迭时空复测结果待后续提交。
+- [`data/evidence/`](data/evidence/)：测试证据索引、稳定链接和 SHA-256 校验信息。
+- [`workloads/`](workloads/)：按来宾 ISA 整理的上游测试引用、执行配置和必要适配说明。
+- [`schemas/`](schemas/)：项目、平台、环境、测试集和结果的数据格式定义。
+- [`scripts/validate_data.py`](scripts/validate_data.py)：检查仓库结构化数据和引用关系。
 
-## 本地校验
+## 数据校验
+
+安装依赖后运行：
 
 ```bash
 python3 -m pip install -r requirements.txt
 python3 scripts/validate_data.py
-python3 -m unittest discover -s tests -v
 ```
 
-贡献方式和提交要求见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+欢迎通过 [CONTRIBUTING.md](CONTRIBUTING.md) 了解如何补充档案和提交测试记录。

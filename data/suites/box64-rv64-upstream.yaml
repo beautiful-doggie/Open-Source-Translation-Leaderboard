@@ -1,0 +1,13 @@
+schema_version: 1
+id: box64-rv64-upstream
+version: b954f7d9
+status: active
+guest_isa: x86-64
+upstream_first: true
+workloads:
+  - id: box64-ctest
+    source_repository: https://github.com/ptitSeb/box64
+    upstream_ref: b954f7d9fb1667329198e9b2f34c37b4df55cc0a; tests/CMakeLists.txt
+    expected_outcome: 在 RV64 构建中运行上游 ctest 基础测试；结果需逐项记录，不将测试通过外推为完整应用兼容。
+    license: MIT
+notes: 上游提供 RV64=ON 构建选项、RV64_DYNAREC 和 ctest 入口；K1/K3 具体运行结果由开发者在真实板端补充。

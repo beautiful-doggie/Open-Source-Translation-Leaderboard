@@ -9,14 +9,14 @@ guest_isa:
 host_isa: rv64
 runtime_modes:
   - linux-user-dynamic-translation
-license: 待核实
+license: MIT
 upstream:
   repository: https://github.com/ptitSeb/box64
   documentation: https://github.com/ptitSeb/box64
   compatibility_database: null
-last_checked: "2026-12-17"
+last_checked: "2026-12-21"
 k1_stage: 未开始
 k3_stage: 未开始
-notes: 首批正式实测候选；按 x86-64 用户态场景验证。
+notes: 首批正式实测候选；上游提供 RV64 构建选项和基础 ctest 测试，K1/K3 板端结果仍待进迭时空或社区复测。
 sources:
   - https://github.com/ptitSeb/box64
