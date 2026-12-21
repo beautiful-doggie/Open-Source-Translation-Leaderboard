@@ -25,6 +25,7 @@ metrics:
   native_ms: 62.76
   percent_native: 65.5
   vs_qemu: 4.77
+  details: 19 个 workload，GSF=100，三次样本取几何均值；逐项自检结果见上游。原始 JSON 未随文档发布。
 evidence:
   - kind: results
     url: https://raw.githubusercontent.com/Kingfish404/craft64/c5f00583259f782a2a4b86e96718df333f25b247/docs/testing/benchmarks.md

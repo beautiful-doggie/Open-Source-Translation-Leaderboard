@@ -24,6 +24,7 @@ metrics:
   system12_index: 208.8
   native_common9_index: 702.8
   native_binary10_index: 620.5
+  details: UnixBench v6.0.1；1-copy，三个 trial 的中位数。上游文档未给出本仓库可下载的逐 trial 原始日志。
 evidence:
   - kind: results
     url: https://raw.githubusercontent.com/Kingfish404/craft64/c5f00583259f782a2a4b86e96718df333f25b247/docs/testing/benchmarks.md

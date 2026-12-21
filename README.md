@@ -2,6 +2,8 @@
 
 进迭时空建设并维护本仓库，收录面向 RISC-V 的开源转译软件档案，以及它们在进迭时空 K1、K3 上的测试环境、测试集、结果和证据。软件源码和上游测试由各自项目维护；本仓库负责整理项目资料与可追溯的测试记录。
 
+查看 [K1/K3 性能榜单](https://beautiful-doggie.github.io/Open-Source-Translation-Leaderboard/)。页面由本仓库 YAML 数据自动生成；无结果的项目会列出对应的数据贡献任务。
+
 ## 收录的软件
 
 | 软件 | 来宾 ISA → 主机 ISA | 运行形态 | 收录状态 | 上游维护状态 | 上游 |
@@ -35,6 +37,13 @@ CRaft64 上游在 SpacemiT K3 上公开了 CoreMark、Embench-IoT 和 UnixBench 
 ```bash
 python3 -m pip install -r requirements.txt
 python3 scripts/validate_data.py
+python3 scripts/build_site.py --output-dir _site
+```
+
+本地预览生成页面：
+
+```bash
+python3 -m http.server 8000 --directory _site
 ```
 
 欢迎通过 [CONTRIBUTING.md](CONTRIBUTING.md) 了解如何补充档案和提交测试记录。

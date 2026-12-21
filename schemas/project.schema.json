@@ -143,6 +143,10 @@
     "notes": {
       "type": "string"
     },
+    "contribution_issue": {
+      "type": "string",
+      "format": "uri"
+    },
     "sources": {
       "type": "array",
       "minItems": 1,

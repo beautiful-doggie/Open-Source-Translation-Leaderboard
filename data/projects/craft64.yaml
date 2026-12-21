@@ -18,5 +18,6 @@ last_checked: "2026-12-21"
 k1_stage: 未开始
 k3_stage: 未开始
 notes: 首批复核和实测候选；上游公开 K1/K3 环境说明及 CoreMark、Embench-IoT、UnixBench 结果，AArch64 → RV64 单独成赛道；本仓库记录为上游公开资料，不等同于进迭时空复测。
+contribution_issue: https://github.com/beautiful-doggie/Open-Source-Translation-Leaderboard/issues/3
 sources:
   - https://github.com/Kingfish404/craft64

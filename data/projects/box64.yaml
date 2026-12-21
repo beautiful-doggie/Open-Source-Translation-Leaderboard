@@ -18,5 +18,6 @@ last_checked: "2026-12-21"
 k1_stage: 未开始
 k3_stage: 未开始
 notes: 首批正式实测候选；上游提供 RV64 构建选项和基础 ctest 测试，K1/K3 板端结果仍待进迭时空或社区复测。
+contribution_issue: https://github.com/beautiful-doggie/Open-Source-Translation-Leaderboard/issues/1
 sources:
   - https://github.com/ptitSeb/box64
