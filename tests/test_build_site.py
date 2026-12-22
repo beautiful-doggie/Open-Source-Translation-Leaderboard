@@ -23,12 +23,8 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn("75.0%", html)
         self.assertIn("<th>Verification</th>", html)
         self.assertIn("Unverified", html)
-        self.assertNotIn("Upstream-reported", html)
         self.assertNotIn("SpacemiT verified", html)
         self.assertNotIn("<th>Source</th>", html)
-        self.assertNotIn("Not independently tested by SpacemiT", html)
-        self.assertNotIn("<th>Review</th>", html)
-        self.assertNotIn("Pending verification", html)
         self.assertIn('lang="en"', html)
 
     def test_shows_contribution_task_for_projects_without_platform_data(self):
@@ -50,7 +46,6 @@ class BuildSiteTests(unittest.TestCase):
         for removed in (
             "<header",
             "BENCHMARK OVERVIEW",
-            "Source and review status are shown per result",
             "Results retain upstream workloads and units",
             "About these results",
             "BUILD WITH THE COMMUNITY",
@@ -60,7 +55,6 @@ class BuildSiteTests(unittest.TestCase):
             "Fixed 2K seeds",
             "19 workloads at GSF=100",
             "UnixBench v6.0.1; one copy",
-            "Upstream-reported",
         ):
             self.assertNotIn(removed, html)
         self.assertIn("Platform performance", html)

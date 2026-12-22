@@ -20,7 +20,7 @@
     "tested_at",
     "tester",
     "repeat_count",
-    "review_status",
+    "verification_status",
     "summary",
     "evidence"
   ],
@@ -96,7 +96,7 @@
       "type": "integer",
       "minimum": 1
     },
-    "review_status": {
+    "verification_status": {
       "enum": [
         "Unverified",
         "Verified"

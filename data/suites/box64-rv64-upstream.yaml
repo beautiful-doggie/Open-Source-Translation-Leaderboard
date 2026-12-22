@@ -10,4 +10,4 @@ workloads:
     upstream_ref: b954f7d9fb1667329198e9b2f34c37b4df55cc0a; tests/CMakeLists.txt
     expected_outcome: Run the upstream ctest baseline on an RV64 build. Record each test separately; do not infer full application compatibility from these tests.
     license: MIT
-notes: Upstream provides the RV64=ON build option, RV64_DYNAREC, and ctest entry point. Developers can contribute K1/K3 results from real boards.
+notes: Upstream provides the RV64=ON build option, RV64_DYNAREC, and ctest entry point.

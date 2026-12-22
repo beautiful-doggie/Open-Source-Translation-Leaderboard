@@ -13,7 +13,7 @@ command: "Upstream command: ./tests/bench/rv64-suite.py --host <user@rv64-host> 
 tested_at: "2026-12-21"
 tester: CRaft64 upstream benchmark documentation
 repeat_count: 3
-review_status: Unverified
+verification_status: Unverified
 summary: Upstream reports SpacemiT K3 UnixBench 1-copy Common9/Binary10/System12 indices of 433.6/334.5/208.8. The comparable native RV64 Common9/Binary10 indices are 702.8/620.5; the source does not provide a directly comparable native System12 value across all 12 workloads. Not yet verified by SpacemiT; tested_at is the date the upstream documentation was checked.
 metrics:
   board: SpacemiT K3

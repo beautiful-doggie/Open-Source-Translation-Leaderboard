@@ -20,4 +20,4 @@ workloads:
     upstream_ref: c5f00583259f782a2a4b86e96718df333f25b247; tests/unixbench/Makefile
     expected_outcome: Use upstream UnixBench v6.0.1 with its 12-workload System Index, pinned compiler flags, and recorded single-/multi-copy metrics.
     license: UNKNOWN (upstream references kdlucas/byte-unixbench)
-notes: Upstream publishes K1/K3 environment notes and benchmark summaries. This suite records upstream entry points; formal leaderboard results must still meet this repository's evidence requirements.
+notes: Upstream publishes K1/K3 environment notes and benchmark summaries.

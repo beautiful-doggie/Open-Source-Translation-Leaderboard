@@ -47,8 +47,8 @@ def format_number(value: Any) -> str:
     return esc(value)
 
 
-def verification_label(review_status: str) -> tuple[str, str]:
-    if review_status == "Verified":
+def verification_label(verification_status: str) -> tuple[str, str]:
+    if verification_status == "Verified":
         return "SpacemiT verified", "status-verified"
     return "Unverified", "status-unverified"
 
@@ -61,7 +61,7 @@ def result_metric_rows(results: list[dict[str, Any]]) -> str:
             if field not in metrics:
                 continue
             verification, verification_class = verification_label(
-                result.get("review_status", "Unverified")
+                result.get("verification_status", "Unverified")
             )
             relative = metrics.get("percent_native")
             relative_text = f"{relative:.1f}% native" if isinstance(relative, (int, float)) else "—"

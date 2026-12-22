@@ -28,7 +28,7 @@ def valid_result(**overrides):
         "tested_at": "2026-12-19",
         "tester": "example",
         "repeat_count": 1,
-        "review_status": "Unverified",
+        "verification_status": "Unverified",
         "summary": "Example smoke result",
         "evidence": [
             {
@@ -57,15 +57,15 @@ class ValidateRepositoryTests(unittest.TestCase):
     def test_shipped_repository_is_valid(self):
         self.assertEqual(validate_repository(REPO_ROOT), [])
 
-    def test_rejects_unsupported_review_status(self):
+    def test_rejects_unsupported_verification_status(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.copy_repository_skeleton(root)
-            self.write_result(root, valid_result(review_status="Unreviewed"))
+            self.write_result(root, valid_result(verification_status="Unreviewed"))
 
             errors = validate_repository(root)
 
-            self.assertTrue(any("review_status" in error for error in errors))
+            self.assertTrue(any("verification_status" in error for error in errors))
 
     def test_rejects_removed_source_level(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -73,7 +73,7 @@ class ValidateRepositoryTests(unittest.TestCase):
             self.copy_repository_skeleton(root)
             self.write_result(
                 root,
-                valid_result(source_level="D", review_status="Unverified"),
+                valid_result(source_level="D", verification_status="Unverified"),
             )
 
             errors = validate_repository(root)

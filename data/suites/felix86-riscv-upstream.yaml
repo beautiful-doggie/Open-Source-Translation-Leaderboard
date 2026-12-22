@@ -10,4 +10,4 @@ workloads:
     upstream_ref: 028bc07fa227b25f71954ed827a2ff707897f2b5; tests/FEX and tests/Unit
     expected_outcome: Run upstream FEX/Unit tests on a RISC-V build; record x86 and x86-64 results separately.
     license: MIT (upstream repository; follow the licenses of third-party test dependencies)
-notes: Upstream provides riscv.cmake, RISC-V build configuration, and FEX/Unit test directories. Developers can contribute K1/K3 results from real boards.
+notes: Upstream provides riscv.cmake, RISC-V build configuration, and FEX/Unit test directories.
