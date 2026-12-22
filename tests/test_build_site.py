@@ -25,6 +25,8 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn("CoreMark", html)
         self.assertIn("<th>Source</th>", html)
         self.assertIn("Upstream repository", html)
+        self.assertIn("https://github.com/Kingfish404/craft64/blob/", html)
+        self.assertNotIn("raw.githubusercontent.com", html)
         self.assertNotIn("<th>Verification</th>", html)
         self.assertNotIn("Unverified", html)
         self.assertNotIn("<th>Review</th>", html)

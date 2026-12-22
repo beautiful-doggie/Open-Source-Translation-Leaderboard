@@ -25,8 +25,8 @@ metrics:
   details: Fixed 2K seeds; upstream reports three runs with CRC checks passing. Raw logs were not published with the documentation.
 evidence:
   - kind: results
-    url: https://raw.githubusercontent.com/Kingfish404/craft64/c5f00583259f782a2a4b86e96718df333f25b247/docs/testing/benchmarks.md
+    url: https://github.com/Kingfish404/craft64/blob/c5f00583259f782a2a4b86e96718df333f25b247/docs/testing/benchmarks.md
     sha256: 26249085d19971d6aceee2e2d0313fab7758f22cba942dad3ff59cd262b5d771
   - kind: upstream-link
-    url: https://raw.githubusercontent.com/Kingfish404/craft64/c5f00583259f782a2a4b86e96718df333f25b247/docs/testing/rv64-kit.md
+    url: https://github.com/Kingfish404/craft64/blob/c5f00583259f782a2a4b86e96718df333f25b247/docs/testing/rv64-kit.md
     sha256: c60ca7e632206d809242a367dd19113bdbca99246ceff39627c29e011b503ed1
