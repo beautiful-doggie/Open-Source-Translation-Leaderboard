@@ -21,9 +21,11 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn("10,304.45", html)
         self.assertIn("95.85", html)
         self.assertIn("75.0%", html)
-        self.assertIn("上游公开资料", html)
-        self.assertIn("非进迭时空复测", html)
-        self.assertIn('rel="icon"', html)
+        self.assertIn("Upstream-reported", html)
+        self.assertNotIn("Not independently tested by SpacemiT", html)
+        self.assertNotIn("<th>Review</th>", html)
+        self.assertNotIn("Pending verification", html)
+        self.assertIn('lang="en"', html)
 
     def test_shows_contribution_task_for_projects_without_platform_data(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -32,9 +34,32 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn("issues/1", html)
         self.assertIn("issues/2", html)
         self.assertIn("issues/3", html)
-        self.assertIn("待贡献", html)
+        self.assertIn("No results yet.", html)
+        self.assertIn("Claim the data task", html)
         self.assertIn('data-platform="k1"', html)
         self.assertIn('data-platform="k3"', html)
+
+    def test_omits_nonessential_branding_and_explanatory_copy(self):
+        with tempfile.TemporaryDirectory() as directory:
+            html = self.build(Path(directory))
+
+        for removed in (
+            "<header",
+            "BENCHMARK OVERVIEW",
+            "Source and review status are shown per result",
+            "Results retain upstream workloads and units",
+            "About these results",
+            "BUILD WITH THE COMMUNITY",
+            "Every result should",
+            "<footer",
+            "Upstream project ↗",
+            "Fixed 2K seeds",
+            "19 workloads at GSF=100",
+            "UnixBench v6.0.1; one copy",
+        ):
+            self.assertNotIn(removed, html)
+        self.assertIn("Platform performance", html)
+        self.assertIn("Select platform", html)
 
     def test_escapes_yaml_text_before_inserting_into_html(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -52,7 +77,7 @@ class BuildSiteTests(unittest.TestCase):
                 "maintenance_status: active\nguest_isa: [x86-64]\nhost_isa: rv64\n"
                 "runtime_modes: [linux-user-dynamic-translation]\nlicense: MIT\n"
                 "upstream:\n  repository: https://example.com/demo\n"
-                "last_checked: '2026-12-21'\nk1_stage: 未开始\nk3_stage: 未开始\n"
+                "last_checked: '2026-12-21'\nk1_stage: not-started\nk3_stage: not-started\n"
                 "sources: [https://example.com/demo]\n",
                 encoding="utf-8",
             )
@@ -79,7 +104,7 @@ class BuildSiteTests(unittest.TestCase):
                 "runtime_modes: [linux-user-dynamic-translation]\nlicense: MIT\n"
                 "upstream:\n  repository: https://example.com/demo\n"
                 "contribution_issue: https://example.com/issues/99\n"
-                "last_checked: '2026-12-21'\nk1_stage: 未开始\nk3_stage: 未开始\n"
+                "last_checked: '2026-12-21'\nk1_stage: not-started\nk3_stage: not-started\n"
                 "sources: [https://example.com/demo]\n",
                 encoding="utf-8",
             )

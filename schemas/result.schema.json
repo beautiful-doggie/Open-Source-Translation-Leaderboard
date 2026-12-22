@@ -107,8 +107,8 @@
     },
     "review_status": {
       "enum": [
-        "待核验",
-        "已核验"
+        "Pending verification",
+        "Verified"
       ]
     },
     "summary": {
@@ -166,7 +166,7 @@
       "then": {
         "properties": {
           "review_status": {
-            "const": "已核验"
+            "const": "Verified"
           }
         }
       }

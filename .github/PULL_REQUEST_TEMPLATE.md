@@ -1,20 +1,20 @@
-## 进迭时空开源转译天梯榜变更说明
+## Change summary
 
-<!-- 说明本次提交补充或修改了什么。 -->
+<!-- Describe what this pull request adds or changes. -->
 
-## 数据与证据
+## Data and evidence
 
-- 涉及项目：
-- 涉及平台：K1 / K3 / 不适用
-- 证据链接：
-- 来源等级：A / B / C / D
-- 审核状态：待核验 / 已核验
+- Projects:
+- Platform: K1 / K3 / N/A
+- Evidence links:
+- Source level: A / B / C / D
+- Review status: Pending verification / Verified
 
-## 提交前检查
+## Pre-submission checklist
 
-- [ ] 没有提交转译软件源码镜像或未经许可的受限文件
-- [ ] 测试程序优先引用上游已有测试，并记录版本和许可证
-- [ ] K1 与 K3 数据分开记录
-- [ ] 没有用模拟环境冒充真实板端结果
-- [ ] 已运行 `python3 scripts/validate_data.py`
-- [ ] 已运行 `python3 -m unittest discover -s tests -v`
+- [ ] No translator source mirrors or restricted files without permission are included.
+- [ ] Upstream tests are preferred; their version and license are recorded.
+- [ ] K1 and K3 data are recorded separately.
+- [ ] No emulated result is presented as a real board result.
+- [ ] `python3 scripts/validate_data.py` has been run.
+- [ ] `python3 -m unittest discover -s tests -v` has been run.

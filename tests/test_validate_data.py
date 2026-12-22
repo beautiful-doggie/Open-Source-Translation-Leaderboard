@@ -29,7 +29,7 @@ def valid_result(**overrides):
         "tester": "example",
         "repeat_count": 1,
         "source_level": "B",
-        "review_status": "待核验",
+        "review_status": "Pending verification",
         "summary": "Example smoke result",
         "evidence": [
             {
@@ -62,7 +62,7 @@ class ValidateRepositoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.copy_repository_skeleton(root)
-            self.write_result(root, valid_result(review_status="已复现"))
+            self.write_result(root, valid_result(review_status="Unreviewed"))
 
             errors = validate_repository(root)
 
@@ -74,12 +74,12 @@ class ValidateRepositoryTests(unittest.TestCase):
             self.copy_repository_skeleton(root)
             self.write_result(
                 root,
-                valid_result(source_level="C", review_status="待核验"),
+                valid_result(source_level="C", review_status="Pending verification"),
             )
 
             errors = validate_repository(root)
 
-            self.assertTrue(any("已核验" in error for error in errors))
+            self.assertTrue(any("Verified" in error for error in errors))
 
     def test_rejects_result_for_unknown_project(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -7,7 +7,7 @@ upstream_first: true
 workloads:
   - id: felix86-fex-tests
     source_repository: https://github.com/felix86-emu/felix86
-    upstream_ref: 028bc07fa227b25f71954ed827a2ff707897f2b5; tests/FEX 与 tests/Unit
-    expected_outcome: 在 RISC-V 构建中运行上游 FEX/Unit 测试；x86 与 x86-64 结果分开记录。
-    license: MIT（上游仓库；第三方测试依赖按上游许可执行）
-notes: 上游提供 riscv.cmake、RISC-V 构建配置和 FEX/Unit 测试目录；K1/K3 具体运行结果由开发者在真实板端补充。
+    upstream_ref: 028bc07fa227b25f71954ed827a2ff707897f2b5; tests/FEX and tests/Unit
+    expected_outcome: Run upstream FEX/Unit tests on a RISC-V build; record x86 and x86-64 results separately.
+    license: MIT (upstream repository; follow the licenses of third-party test dependencies)
+notes: Upstream provides riscv.cmake, RISC-V build configuration, and FEX/Unit test directories. Developers can contribute K1/K3 results from real boards.

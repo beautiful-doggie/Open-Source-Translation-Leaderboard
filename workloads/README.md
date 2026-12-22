@@ -1,12 +1,12 @@
-# 测试工作负载
+# Test workloads
 
-测试程序以上游仓库已有回归测试、自测程序和 benchmark 为主。进迭时空不重复实现完整的上游测试程序。
+Workloads primarily use upstream regression tests, self-tests, and benchmarks. SpacemiT does not reimplement complete upstream test suites.
 
-本目录用于保存进迭时空采用的：
+This directory contains the upstream references and run configuration used by SpacemiT:
 
-- 上游测试仓库、版本或 commit 的引用
-- 统一执行命令和环境变量配置
-- 必要的轻量适配脚本
-- 上游缺失覆盖时加入的最小补充用例
+- Upstream test repository and pinned version or commit
+- Standard commands and environment-variable configuration
+- Minimal adapters when required
+- Minimal supplemental tests for gaps in upstream coverage
 
-补充用例必须明确标记为 `supplemental`，并记录原因、来源、许可证和校验值。不得复制不受许可证允许的测试文件。
+Mark supplemental tests as `supplemental` and record the reason, source, license, and checksum. Do not copy test files unless their license permits it.

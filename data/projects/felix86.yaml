@@ -16,9 +16,9 @@ upstream:
   documentation: https://github.com/felix86-emu/felix86
   compatibility_database: https://github.com/felix86-emu/compatibility-list
 last_checked: "2026-12-21"
-k1_stage: 未开始
-k3_stage: 未开始
-notes: 首批正式实测候选；上游提供 RISC-V 构建配置和 FEX/单元测试，x86 与 x86-64 分项记录，K1 与 K3 板端结果仍待进迭时空或社区复测。
+k1_stage: not-started
+k3_stage: not-started
+notes: First-wave project. Upstream provides RISC-V build configuration and FEX/unit tests. Record x86 and x86-64 separately; K1/K3 board results remain to be reproduced by SpacemiT or the community.
 contribution_issue: https://github.com/beautiful-doggie/Open-Source-Translation-Leaderboard/issues/2
 sources:
   - https://github.com/felix86-emu/felix86

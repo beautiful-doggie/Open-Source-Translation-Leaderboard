@@ -1,3 +1,3 @@
 # x86 → RV64
 
-本目录用于记录 32 位 x86 场景，优先采用 Felix86 等已收录项目的上游测试，并与 x86-64 数据分开记录。
+This directory covers 32-bit x86 workloads. Prefer upstream tests from included projects such as Felix86 and keep x86 results separate from x86-64 data.

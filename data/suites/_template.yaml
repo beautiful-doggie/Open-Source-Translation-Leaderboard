@@ -7,7 +7,7 @@ upstream_first: true
 workloads:
   - id: upstream-smoke
     source_repository: https://github.com/upstream/project
-    upstream_ref: 待填写
-    expected_outcome: 待填写
-    license: 待核实
-notes: 复制后填写固定版本、预期结果和许可证。
+    upstream_ref: FILL_IN
+    expected_outcome: FILL_IN
+    license: UNKNOWN
+notes: Copy this template and provide the pinned revision, expected outcome, and license.

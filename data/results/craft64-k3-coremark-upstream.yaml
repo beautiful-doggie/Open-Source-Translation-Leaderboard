@@ -9,20 +9,20 @@ project_version: c5f00583259f782a2a4b86e96718df333f25b247
 test_type: performance
 guest_isa: aarch64
 outcome: pass
-command: 上游命令：make coremark-test；固定 2K performance seeds，默认校准至至少 10 秒并校验 CRC。原始执行命令和完整日志未随公开文档提供。
+command: "Upstream command: make coremark-test; fixed 2K performance seeds, calibrated to at least 10 seconds, with CRC validation. The original execution log was not published with the summary."
 tested_at: "2026-12-21"
-tester: CRaft64 上游 benchmark 文档（公开资料）
+tester: CRaft64 upstream benchmark documentation (public information)
 repeat_count: 3
 source_level: D
-review_status: 待核验
-summary: 上游公开 SpacemiT K3 translated CoreMark 为 10,304.45 iter/s，native RV64 为 13,731.02 iter/s，约为 native 的 75.0%；本仓库尚未在 K3 复测，tested_at 仅表示本次文档核查日期。
+review_status: Pending verification
+summary: Upstream reports 10,304.45 translated CoreMark iter/s on SpacemiT K3 versus 13,731.02 iter/s for native RV64 (75.0% of native). This repository has not independently reproduced the result; tested_at is the date the documentation was checked.
 metrics:
   board: SpacemiT K3
   translated_iter_per_s: 10304.45
   native_iter_per_s: 13731.02
   percent_native: 75.0
   vs_qemu: 4.17
-  details: 固定 2K seeds；上游公开三次运行，CRC 校验通过。原始日志未随文档发布。
+  details: Fixed 2K seeds; upstream reports three runs with CRC checks passing. Raw logs were not published with the documentation.
 evidence:
   - kind: results
     url: https://raw.githubusercontent.com/Kingfish404/craft64/c5f00583259f782a2a4b86e96718df333f25b247/docs/testing/benchmarks.md

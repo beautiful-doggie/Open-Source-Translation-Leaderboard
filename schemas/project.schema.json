@@ -120,24 +120,24 @@
     },
     "k1_stage": {
       "enum": [
-        "未开始",
-        "硬件条件不符",
-        "构建失败",
-        "构建成功",
-        "Smoke 通过",
-        "正式测试",
-        "待复核"
+        "not-started",
+        "hardware-requirements-not-met",
+        "build-failed",
+        "built",
+        "smoke-passed",
+        "tested",
+        "needs-review"
       ]
     },
     "k3_stage": {
       "enum": [
-        "未开始",
-        "硬件条件不符",
-        "构建失败",
-        "构建成功",
-        "Smoke 通过",
-        "正式测试",
-        "待复核"
+        "not-started",
+        "hardware-requirements-not-met",
+        "build-failed",
+        "built",
+        "smoke-passed",
+        "tested",
+        "needs-review"
       ]
     },
     "notes": {

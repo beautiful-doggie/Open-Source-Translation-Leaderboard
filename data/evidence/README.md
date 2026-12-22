@@ -1,5 +1,5 @@
-# 证据索引
+# Evidence index
 
-进迭时空在此保存证据清单、说明、稳定链接和 SHA-256，不直接提交大型日志、镜像、rootfs 或原始样本。
+SpacemiT stores evidence manifests, descriptions, stable links, and SHA-256 checksums here. Do not commit large logs, images, root filesystems, or raw samples directly.
 
-大型文件应发布到 GitHub Releases 或独立对象存储。每条结果至少关联一项可访问、可校验的证据。
+Publish large files through GitHub Releases or separate object storage. Every result must link to at least one accessible, verifiable evidence item.

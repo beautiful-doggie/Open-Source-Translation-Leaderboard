@@ -1,27 +1,27 @@
-name: 数据纠错
-description: 报告错误、争议或过期内容
-title: "[纠错] "
+name: Data correction
+description: Report incorrect, disputed, or outdated content
+title: "[Correction] "
 labels:
   - correction
 body:
   - type: input
     id: location
     attributes:
-      label: 涉及文件或记录
-      placeholder: data/... 或文档链接
+      label: Affected file or record
+      placeholder: data/... or a documentation link
     validations:
       required: true
   - type: textarea
     id: problem
     attributes:
-      label: 问题说明
-      description: 说明现有内容哪里不对，以及为什么需要更正。
+      label: Problem description
+      description: Explain what is incorrect and why it should be changed.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
-      label: 更正依据
-      description: 提供版本、日志、上游链接或复现步骤。
+      label: Supporting evidence
+      description: Provide versions, logs, upstream links, or reproduction steps.
     validations:
       required: true

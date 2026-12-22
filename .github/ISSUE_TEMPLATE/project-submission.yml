@@ -1,48 +1,48 @@
-name: 项目资料提交或更正
-description: 提交新的候选项目，或更正现有项目档案
-title: "[项目] "
+name: Project submission or correction
+description: Suggest a project or correct an existing project profile
+title: "[Project] "
 labels:
   - project
 body:
   - type: markdown
     attributes:
       value: |
-        请提供可核对的官方来源。候选项目提交不代表榜单实测通过。
+        Provide verifiable upstream sources. A project submission does not imply that it has passed leaderboard testing.
   - type: input
     id: project_name
     attributes:
-      label: 项目名称
-      placeholder: 例如 Box64
+      label: Project name
+      placeholder: For example, Box64
     validations:
       required: true
   - type: input
     id: upstream_url
     attributes:
-      label: 官方仓库
+      label: Upstream repository
       placeholder: https://github.com/...
     validations:
       required: true
   - type: dropdown
     id: category
     attributes:
-      label: 项目类别
+      label: Project category
       options:
-        - Linux 用户态转译
-        - 独立系统或 Windows/UEFI 方案
-        - 其他，请说明
+        - Linux userspace translation
+        - Independent system or Windows/UEFI approach
+        - Other (explain below)
     validations:
       required: true
   - type: input
     id: direction
     attributes:
-      label: guest ISA 与主机 ISA
-      placeholder: 例如 x86-64 → RV64
+      label: Guest ISA and host ISA
+      placeholder: For example, x86-64 → RV64
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
-      label: 资料依据
-      description: 填写 README、Release、Issue、文档或测试链接，并说明待核实项。
+      label: Sources
+      description: Link to READMEs, releases, issues, documentation, or tests. Identify any unverified details.
     validations:
       required: true

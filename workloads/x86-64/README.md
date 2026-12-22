@@ -1,3 +1,3 @@
 # x86-64 → RV64
 
-本目录用于记录 Box64、Felix86 和其他 x86-64 转译项目的上游测试引用与执行配置。Box64 与 Felix86 的可比数据必须使用相同版本、输入和运行条件。
+This directory contains upstream test references and run configurations for Box64, Felix86, and other x86-64 translators. Comparable Box64 and Felix86 results must use the same versions, inputs, and run conditions.

@@ -1,7 +1,7 @@
-# 测试环境记录
+# Test environment records
 
-进迭时空将每个实际测试环境保存为一个 YAML 文件，文件名与 `id` 一致。请复制 `_template.yaml` 后填写真实信息，不要覆盖或复用已经发布的环境 ID。
+SpacemiT stores each test environment in a YAML file whose filename matches its `id`. Copy `_template.yaml` and fill it with observed values. Do not overwrite or reuse a published environment ID.
 
-环境必须能够区分进迭时空 K1 与 K3，并记录板卡、固件、系统、内核、CPU 扩展、内存和工具链。
+Each record must distinguish K1 from K3 and include the board, firmware, OS, kernel, CPU extensions, memory, and toolchain.
 
-当前已登记 `k3-craft64-upstream.yaml`，内容来自 CRaft64 上游公开 benchmark 文档；K1 完整环境字段仍待 [贡献任务](../../CONTRIBUTING.md) 补齐。
+`k3-craft64-upstream.yaml` records the environment described in CRaft64's public benchmark documentation. Complete K1 environment details remain an [open contribution task](../../CONTRIBUTING.md).

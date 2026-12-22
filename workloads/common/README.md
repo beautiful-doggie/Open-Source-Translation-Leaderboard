@@ -1,3 +1,3 @@
-# 通用验证
+# Common validation
 
-本目录用于记录各项目共用的基础环境确认、构建信息和结果采集规范。具体 guest 程序优先引用各上游测试。
+This directory documents shared environment checks, build information, and result collection. Prefer upstream tests for guest programs.

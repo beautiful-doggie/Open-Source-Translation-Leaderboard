@@ -9,13 +9,13 @@ project_version: c5f00583259f782a2a4b86e96718df333f25b247
 test_type: performance
 guest_isa: aarch64
 outcome: pass
-command: 上游命令：make embench-test；运行 19 个 Embench-IoT workload，GSF=100，记录 fresh/reused 系列。原始执行命令和完整日志未随公开文档提供。
+command: "Upstream command: make embench-test; runs 19 Embench-IoT workloads at GSF=100 and records fresh/reused series. The original command log was not published with the summary."
 tested_at: "2026-12-21"
-tester: CRaft64 上游 benchmark 文档（公开资料）
+tester: CRaft64 upstream benchmark documentation (public information)
 repeat_count: 3
 source_level: D
-review_status: 待核验
-summary: 上游公开 SpacemiT K3 Embench-IoT reused 几何均值为 95.85 ms，native RV64 为 62.76 ms，约为 native 的 65.5%；本仓库尚未在 K3 复测，tested_at 仅表示本次文档核查日期。
+review_status: Pending verification
+summary: Upstream reports a reused Embench-IoT geometric mean of 95.85 ms on SpacemiT K3 versus 62.76 ms on native RV64 (65.5% of native). This repository has not independently reproduced the result; tested_at is the date the documentation was checked.
 metrics:
   board: SpacemiT K3
   workload_count: 19
@@ -25,7 +25,7 @@ metrics:
   native_ms: 62.76
   percent_native: 65.5
   vs_qemu: 4.77
-  details: 19 个 workload，GSF=100，三次样本取几何均值；逐项自检结果见上游。原始 JSON 未随文档发布。
+  details: 19 workloads at GSF=100; geometric mean across three samples. Per-workload self-checks are documented upstream. Raw JSON was not published with the documentation.
 evidence:
   - kind: results
     url: https://raw.githubusercontent.com/Kingfish404/craft64/c5f00583259f782a2a4b86e96718df333f25b247/docs/testing/benchmarks.md

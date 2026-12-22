@@ -1,3 +1,3 @@
 # AArch64 → RV64
 
-本目录用于记录 CRaft64 等 AArch64 转译项目的上游测试引用与执行配置。该方向单独成赛道。
+This directory contains upstream test references and run configurations for AArch64 translators such as CRaft64. Keep this ISA direction in a separate comparison track.

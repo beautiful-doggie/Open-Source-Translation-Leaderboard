@@ -8,16 +8,16 @@ workloads:
   - id: craft64-coremark
     source_repository: https://github.com/Kingfish404/craft64
     upstream_ref: c5f00583259f782a2a4b86e96718df333f25b247; tests/coremark/Makefile
-    expected_outcome: 运行官方 CoreMark Linux port；默认校准至至少 10 秒，校验 CRC，并记录 translated/native 结果。
-    license: 待核实（上游引用官方 CoreMark）
+    expected_outcome: Run the official CoreMark Linux port; calibrate to at least 10 seconds by default, validate CRCs, and record translated/native results.
+    license: UNKNOWN (upstream references official CoreMark)
   - id: craft64-embench-iot
     source_repository: https://github.com/Kingfish404/craft64
     upstream_ref: c5f00583259f782a2a4b86e96718df333f25b247; tests/embench/Makefile
-    expected_outcome: 运行 19 个 Embench-IoT workload，GSF=100，逐项自检退出码为 0，并报告几何均值。
-    license: 待核实（上游引用 FOSSI Embench-IoT）
+    expected_outcome: Run 19 Embench-IoT workloads at GSF=100; require a zero exit code for each self-check and report the geometric mean.
+    license: UNKNOWN (upstream references FOSSI Embench-IoT)
   - id: craft64-unixbench
     source_repository: https://github.com/Kingfish404/craft64
     upstream_ref: c5f00583259f782a2a4b86e96718df333f25b247; tests/unixbench/Makefile
-    expected_outcome: 使用上游 UnixBench v6.0.1 12-workload System Index，固定编译参数并记录 1-copy/多-copy 指标。
-    license: 待核实（上游引用 kdlucas/byte-unixbench）
-notes: 上游公开了 K1/K3 环境说明和 benchmark 汇总；本套件记录上游入口，正式榜单结果仍需按本仓库证据要求复核。
+    expected_outcome: Use upstream UnixBench v6.0.1 with its 12-workload System Index, pinned compiler flags, and recorded single-/multi-copy metrics.
+    license: UNKNOWN (upstream references kdlucas/byte-unixbench)
+notes: Upstream publishes K1/K3 environment notes and benchmark summaries. This suite records upstream entry points; formal leaderboard results must still meet this repository's evidence requirements.

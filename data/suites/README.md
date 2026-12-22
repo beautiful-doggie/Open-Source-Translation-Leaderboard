@@ -1,7 +1,7 @@
-# 测试集定义
+# Test suite definitions
 
-进迭时空将每个版本化测试集保存为一个 YAML 文件。测试程序优先引用上游仓库已有测试及其固定版本；只有上游缺少必要覆盖时才新增最小 `supplemental` 用例。
+SpacemiT stores each versioned test suite as a YAML file. Prefer existing upstream tests pinned to a fixed revision. Add a minimal `supplemental` test only when upstream coverage is insufficient.
 
-未被使用的 `_template.yaml` 不参与正式数据校验。
+Unused `_template.yaml` templates are excluded from data validation.
 
-当前已登记 Box64、Felix86 和 CRaft64 的上游测试入口；板端执行结果请按对应贡献任务提交。
+Upstream test entry points are recorded for Box64, Felix86, and CRaft64. Submit board results through the corresponding [contribution tasks](../../CONTRIBUTING.md).

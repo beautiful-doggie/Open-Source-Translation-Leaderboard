@@ -1,11 +1,11 @@
-# 测试结果
+# Test results
 
-进迭时空将每条测试结果保存为一个 YAML 文件，文件名与 `id` 一致。请复制 `_template.yaml` 后填写真实值。
+SpacemiT stores each test result in a YAML file whose filename matches its `id`. Copy `_template.yaml` and replace every placeholder with observed values.
 
-- 外部开发者提交的结果使用来源等级 B、审核状态 `待核验`。
-- 上游维护者直接提供或确认的结果使用来源等级 C、审核状态 `已核验`。
-- 来自上游 README、benchmark 文档或 Release 的公开资料使用来源等级 D、审核状态 `待核验`；这类记录不等同于进迭时空复测。
-- 进迭时空或授权测试者的结果使用来源等级 A，审核状态根据实际审核情况填写。
-- 日志等大文件不提交到仓库，填写稳定链接和 SHA-256。
+- External developer submissions use source level B and review status `Pending verification`.
+- Results directly provided or confirmed by upstream maintainers use source level C and review status `Verified`.
+- Public information from upstream READMEs, benchmark documents, or releases uses source level D and review status `Pending verification`. It is not an independent SpacemiT test.
+- Results produced by SpacemiT or an authorized tester use source level A; set review status according to the actual review.
+- Do not commit large logs. Provide a stable link and SHA-256 checksum.
 
-请勿覆盖历史结果；更正应通过新提交完成并保留差异。
+Do not overwrite historical results. Submit corrections as new records and preserve the differences.
