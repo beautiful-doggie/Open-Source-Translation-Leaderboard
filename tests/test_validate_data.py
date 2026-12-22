@@ -21,6 +21,7 @@ def valid_result(**overrides):
         "suite_id": "smoke-baseline",
         "suite_version": "1.0.0",
         "project_version": "test-commit",
+        "software": "Box64 version check",
         "test_type": "smoke",
         "guest_isa": "x86-64",
         "outcome": "pass",
@@ -66,6 +67,18 @@ class ValidateRepositoryTests(unittest.TestCase):
             errors = validate_repository(root)
 
             self.assertTrue(any("verification_status" in error for error in errors))
+
+    def test_requires_software_field(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.copy_repository_skeleton(root)
+            result = valid_result()
+            del result["software"]
+            self.write_result(root, result)
+
+            errors = validate_repository(root)
+
+            self.assertTrue(any("software" in error for error in errors))
 
     def test_rejects_removed_source_level(self):
         with tempfile.TemporaryDirectory() as directory:

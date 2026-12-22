@@ -13,11 +13,34 @@ import yaml
 
 
 METRIC_FIELDS = {
-    "translated_iter_per_s": ("CoreMark", "iter/s", "higher"),
-    "translated_ms": ("Embench-IoT (reused geometric mean)", "ms", "lower"),
-    "common9_index": ("UnixBench Common9 (1 copy)", "index", "higher"),
-    "binary10_index": ("UnixBench Binary10 (1 copy)", "index", "higher"),
-    "system12_index": ("UnixBench System12 (1 copy)", "index", "higher"),
+    "translated_iter_per_s": ("CoreMark", "iter/s"),
+    "translated_ms": ("Embench-IoT", "ms"),
+    "common9_index": ("Common9", "index"),
+    "binary10_index": ("Binary10", "index"),
+    "system12_index": ("System12", "index"),
+}
+
+TEST_TYPE_LABELS = {
+    "smoke": "Smoke",
+    "compatibility": "Compatibility",
+    "performance": "Performance",
+    "stability": "Stability",
+}
+
+OUTCOME_LABELS = {
+    "pass": "Pass",
+    "partial": "Partial",
+    "fail": "Fail",
+    "blocked": "Blocked",
+    "untested": "Untested",
+}
+
+EVIDENCE_LABELS = {
+    "log": "Log",
+    "results": "Results",
+    "screenshot": "Screenshot",
+    "artifact": "Artifact",
+    "upstream-link": "Upstream link",
 }
 
 
@@ -53,26 +76,85 @@ def verification_label(verification_status: str) -> tuple[str, str]:
     return "Unverified", "status-unverified"
 
 
-def result_metric_rows(results: list[dict[str, Any]]) -> str:
+def supporting_data_items(result: dict[str, Any]) -> list[str]:
+    metrics = result.get("metrics") or {}
+    software = str(result.get("software", ""))
+    known_fields = [field for field in METRIC_FIELDS if field in metrics]
+    items: list[str] = []
+
+    if known_fields:
+        for field in known_fields:
+            label, unit = METRIC_FIELDS[field]
+            value = format_number(metrics[field])
+            unit_text = f" {esc(unit)}" if unit else ""
+            if label.lower() == software.lower():
+                items.append(f"{value}{unit_text}")
+            else:
+                items.append(f"{esc(label)} {value}{unit_text}")
+        relative = metrics.get("percent_native")
+        if isinstance(relative, (int, float)):
+            items.append(f"{relative:.1f}% native")
+        return items
+
+    for key, value in metrics.items():
+        if key in {"details", "board"}:
+            continue
+        if key == "percent_native" and isinstance(value, (int, float)):
+            items.append(f"{value:.1f}% native")
+        elif isinstance(value, (int, float)) and not isinstance(value, bool):
+            items.append(f"{esc(key)}: {format_number(value)}")
+        elif isinstance(value, str):
+            items.append(f"{esc(key)}: {esc(value)}")
+    return items
+
+
+def evidence_links(result: dict[str, Any]) -> str:
+    links = []
+    for item in result.get("evidence") or []:
+        url = item.get("url")
+        if not url:
+            continue
+        kind = item.get("kind", "")
+        label = EVIDENCE_LABELS.get(kind, "Evidence")
+        links.append(
+            f'<a href="{esc(url)}" target="_blank" rel="noreferrer">{esc(label)} ↗</a>'
+        )
+    return " · ".join(links)
+
+
+def supporting_data_cell(result: dict[str, Any]) -> str:
+    items = supporting_data_items(result)
+    links = evidence_links(result)
+    parts = []
+    if items:
+        parts.append(f'<div class="data-items">{" · ".join(items)}</div>')
+    if links:
+        parts.append(f'<div class="evidence-links">{links}</div>')
+    return "".join(parts) or "—"
+
+
+def result_rows(results: list[dict[str, Any]]) -> str:
     rows = []
     for result in results:
-        metrics = result.get("metrics") or {}
-        for field, (label, unit, direction) in METRIC_FIELDS.items():
-            if field not in metrics:
-                continue
-            verification, verification_class = verification_label(
-                result.get("verification_status", "Unverified")
-            )
-            relative = metrics.get("percent_native")
-            relative_text = f"{relative:.1f}% native" if isinstance(relative, (int, float)) else "—"
-            rows.append(
-                "<tr>"
-                f"<th scope=\"row\">{esc(label)}</th>"
-                f"<td class=\"metric-value\">{format_number(metrics[field])} <span>{esc(unit)}</span></td>"
-                f"<td>{relative_text}</td>"
-                f"<td><span class=\"status-badge {verification_class}\">{verification}</span></td>"
-                "</tr>"
-            )
+        software = result.get("software") or result.get("suite_id") or result.get("id", "")
+        test_type_key = str(result.get("test_type", ""))
+        test_type = TEST_TYPE_LABELS.get(test_type_key, test_type_key)
+        outcome_key = str(result.get("outcome", "untested"))
+        outcome = OUTCOME_LABELS.get(outcome_key, outcome_key)
+        verification, verification_class = verification_label(
+            str(result.get("verification_status", "Unverified"))
+        )
+        summary = str(result.get("summary", ""))
+        rows.append(
+            "<tr>"
+            f"<th scope=\"row\">{esc(software)}</th>"
+            f"<td>{esc(test_type)}</td>"
+            f"<td class=\"result-cell\"><span class=\"outcome-badge outcome-{esc(outcome_key)}\">{esc(outcome)}</span>"
+            f"<p class=\"result-summary\">{esc(summary)}</p></td>"
+            f"<td class=\"supporting-data\">{supporting_data_cell(result)}</td>"
+            f"<td><span class=\"status-badge {verification_class}\">{esc(verification)}</span></td>"
+            "</tr>"
+        )
     return "\n".join(rows)
 
 
@@ -88,18 +170,11 @@ def project_panel(project: dict[str, Any], platform_id: str, results: list[dict[
     issue_url = project.get("contribution_issue")
 
     if project_results:
-        table_rows = result_metric_rows(project_results)
-        if not table_rows:
-            content = (
-                '<div class="empty-state compact"><span class="status-dot"></span>'
-                "A record exists for this platform, but it has no displayable performance metrics.</div>"
-            )
-        else:
-            content = (
-                '<div class="table-wrap"><table><thead><tr>'
-                "<th>Benchmark</th><th>Translated result</th><th>vs. native</th><th>Verification</th>"
-                f"</tr></thead><tbody>{table_rows}</tbody></table></div>"
-            )
+        content = (
+            '<div class="table-wrap"><table><thead><tr>'
+            "<th>Software</th><th>Type</th><th>Result</th><th>Supporting data</th><th>Verification</th>"
+            f"</tr></thead><tbody>{result_rows(project_results)}</tbody></table></div>"
+        )
     else:
         link = (
             f'<a class="task-link" href="{esc(issue_url)}" target="_blank" rel="noreferrer">'
@@ -144,13 +219,13 @@ def build_site(root: Path, output_dir: Path) -> Path:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Translation performance</title>
+  <title>Translation results</title>
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/site.js" defer></script>
 </head>
 <body>
   <main>
-    <h1>Platform performance</h1>
+    <h1>Platform results</h1>
     <div class="platform-switch" role="tablist" aria-label="Select platform"><button type="button" role="tab" id="tab-k1" aria-controls="panel-k1" aria-selected="false" data-platform-button="k1">K1</button><button type="button" role="tab" id="tab-k3" aria-controls="panel-k3" aria-selected="true" data-platform-button="k3">K3</button></div>
     {''.join(platform_sections)}
   </main>

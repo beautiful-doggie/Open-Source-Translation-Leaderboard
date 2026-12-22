@@ -24,6 +24,14 @@ body:
         - K3
     validations:
       required: true
+  - type: input
+    id: software
+    attributes:
+      label: Software run
+      description: The guest software or benchmark executed through the translator, with version if known.
+      placeholder: For example, Firefox 128, 7-Zip 23.01, CoreMark
+    validations:
+      required: true
   - type: dropdown
     id: test_type
     attributes:
@@ -46,13 +54,13 @@ body:
     id: command
     attributes:
       label: Test workload and command
-      description: Provide the upstream test source, pinned version, input, command, repeat count, and expected result.
+      description: Provide the upstream test source or application, pinned version, input, command, repeat count, and expected result.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: Result and evidence
-      description: Provide a result summary, stable links, SHA-256 checksums, and related upstream issues or pull requests.
+      description: Describe what worked, what failed, and any supporting metrics. Provide stable links, SHA-256 checksums, and related upstream issues or pull requests.
     validations:
       required: true

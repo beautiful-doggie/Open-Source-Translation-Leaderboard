@@ -12,6 +12,7 @@ Thank you for contributing to the SpacemiT Open-Source Translation Leaderboard. 
 
 - New project profiles or corrections to existing profiles
 - References to upstream test suites, regression tests, and benchmarks
+- Application runs on real K1/K3 hardware: which software you ran through a translator, how it behaved, and supporting logs or metrics
 - Smoke, compatibility, performance, or stability results from real K1/K3 hardware
 - Reproductions, corrections, and additional evidence
 - Data validation, documentation, and leaderboard generation tools
@@ -39,9 +40,10 @@ For projects not yet listed, SpacemiT may contact upstream maintainers; project 
 
 1. Copy `data/environments/_template.yaml` and `data/results/_template.yaml`.
 2. Save environment and result records under `data/environments/` and `data/results/`.
-3. Give each result a unique ID; do not overwrite history.
-4. Publish large files through GitHub Releases or object storage and provide a stable URL and SHA-256.
-5. Run local checks:
+3. Record what software was run in `software`, the observed behavior in `outcome` and `summary`, and supporting data in `metrics` and `evidence`.
+4. Give each result a unique ID; do not overwrite history.
+5. Publish large files through GitHub Releases or object storage and provide a stable URL and SHA-256.
+6. Run local checks:
 
 ```bash
 python3 -m pip install -r requirements.txt
@@ -54,6 +56,6 @@ python3 -m unittest discover -s tests -v
 - Data files pass schema and reference validation.
 - No restricted software, credentials, personal data, or unlicensed large files are included.
 - Verification status is correct.
-- Each result is traceable to a version, environment, command, and evidence.
+- Each result is traceable to a version, environment, command, software run, and evidence.
 
 SpacemiT CI checks formatting, fields, references, and fixture rules. It does not determine technical conclusions or replace human verification.

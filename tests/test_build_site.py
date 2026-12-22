@@ -21,6 +21,8 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn("10,304.45", html)
         self.assertIn("95.85", html)
         self.assertIn("75.0%", html)
+        self.assertIn("<th>Software</th>", html)
+        self.assertIn("CoreMark", html)
         self.assertIn("<th>Verification</th>", html)
         self.assertIn("Unverified", html)
         self.assertNotIn("SpacemiT verified", html)
@@ -57,8 +59,53 @@ class BuildSiteTests(unittest.TestCase):
             "UnixBench v6.0.1; one copy",
         ):
             self.assertNotIn(removed, html)
-        self.assertIn("Platform performance", html)
+        self.assertIn("Platform results", html)
         self.assertIn("Select platform", html)
+
+    def test_renders_non_performance_application_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for folder in ("projects", "platforms", "environments", "suites", "results"):
+                (root / "data" / folder).mkdir(parents=True)
+            (root / "data/platforms/k3.yaml").write_text(
+                "schema_version: 1\nid: k3\nname: SpacemiT K3\n"
+                "chip_family: K3\nhost_isa: rv64\nstatus: active\n",
+                encoding="utf-8",
+            )
+            (root / "data/projects/demo.yaml").write_text(
+                "schema_version: 1\nid: demo\nname: Demo\n"
+                "category: linux-user-translation\ninclusion_status: first-wave\n"
+                "maintenance_status: active\nguest_isa: [x86-64]\nhost_isa: rv64\n"
+                "runtime_modes: [linux-user-dynamic-translation]\nlicense: MIT\n"
+                "upstream:\n  repository: https://example.com/demo\n"
+                "last_checked: '2026-12-21'\nk1_stage: not-started\nk3_stage: not-started\n"
+                "sources: [https://example.com/demo]\n",
+                encoding="utf-8",
+            )
+            (root / "data/results/demo-firefox.yaml").write_text(
+                "schema_version: 1\nid: demo-firefox\nproject_id: demo\n"
+                "platform_id: k3\nenvironment_id: k3-demo\nsuite_id: desktop-apps\n"
+                "suite_version: '1.0.0'\nproject_version: abc1234\nsoftware: Firefox\n"
+                "test_type: compatibility\nguest_isa: x86-64\noutcome: partial\n"
+                "command: box64 firefox\ntested_at: '2026-12-22'\ntester: community\n"
+                "repeat_count: 1\nverification_status: Verified\n"
+                "summary: Renders pages and opens menus; video playback fails.\n"
+                "metrics:\n  load_time_s: 4.2\n"
+                "evidence:\n  - kind: log\n    url: https://example.com/firefox.log\n"
+                f"    sha256: {'a' * 64}\n",
+                encoding="utf-8",
+            )
+
+            html = build_site(root, root / "output").read_text(encoding="utf-8")
+
+        self.assertIn("Firefox", html)
+        self.assertIn("Compatibility", html)
+        self.assertIn("Partial", html)
+        self.assertIn("Renders pages and opens menus; video playback fails.", html)
+        self.assertIn("load_time_s: 4.2", html)
+        self.assertIn("https://example.com/firefox.log", html)
+        self.assertIn("SpacemiT verified", html)
+        self.assertIn("Log ↗", html)
 
     def test_escapes_yaml_text_before_inserting_into_html(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -80,11 +127,29 @@ class BuildSiteTests(unittest.TestCase):
                 "sources: [https://example.com/demo]\n",
                 encoding="utf-8",
             )
+            (root / "data/results/demo-result.yaml").write_text(
+                "schema_version: 1\nid: demo-result\nproject_id: demo\n"
+                "platform_id: k3\nenvironment_id: k3-demo\nsuite_id: demo\n"
+                "suite_version: '1.0.0'\nproject_version: abc1234\n"
+                "software: '<script>alert(2)</script>'\n"
+                "test_type: compatibility\nguest_isa: x86-64\noutcome: pass\n"
+                "command: demo\ntested_at: '2026-12-22'\ntester: demo\n"
+                "repeat_count: 1\nverification_status: Unverified\n"
+                "summary: '<b>works</b>'\n"
+                "evidence:\n  - kind: log\n    url: https://example.com/log?a=1&b=2\n"
+                f"    sha256: {'a' * 64}\n",
+                encoding="utf-8",
+            )
 
             html = build_site(root, root / "output").read_text(encoding="utf-8")
 
         self.assertNotIn("<script>alert(1)</script>", html)
         self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", html)
+        self.assertNotIn("<script>alert(2)</script>", html)
+        self.assertIn("&lt;script&gt;alert(2)&lt;/script&gt;", html)
+        self.assertNotIn("<b>works</b>", html)
+        self.assertIn("&lt;b&gt;works&lt;/b&gt;", html)
+        self.assertIn("https://example.com/log?a=1&amp;b=2", html)
 
     def test_reads_contribution_task_from_project_yaml(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -13,6 +13,7 @@
     "suite_id",
     "suite_version",
     "project_version",
+    "software",
     "test_type",
     "guest_isa",
     "outcome",
@@ -53,6 +54,10 @@
       "minLength": 1
     },
     "project_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "software": {
       "type": "string",
       "minLength": 1
     },

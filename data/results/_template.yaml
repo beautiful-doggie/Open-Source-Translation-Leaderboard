@@ -6,6 +6,7 @@ environment_id: k1-example-001
 suite_id: x86-64-smoke
 suite_version: 0.1.0
 project_version: FILL_IN
+software: FILL_IN
 test_type: smoke
 guest_isa: x86-64
 outcome: pass

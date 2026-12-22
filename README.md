@@ -4,7 +4,7 @@
 
 SpacemiT maintains this repository to catalogue open-source software that translates non-RISC-V programs for RISC-V hosts, and to track test environments, suites, results, and evidence on SpacemiT K1 and K3. Upstream projects continue to maintain their own software and tests; this repository keeps project records and traceable test data.
 
-View the [K1/K3 performance leaderboard](https://beautiful-doggie.github.io/Open-Source-Translation-Leaderboard/). The page is generated from repository YAML. Projects without results show their corresponding contribution task.
+View the [K1/K3 leaderboard](https://beautiful-doggie.github.io/Open-Source-Translation-Leaderboard/). The page is generated from repository YAML. Projects without results show their corresponding contribution task.
 
 ## Included projects
 
@@ -29,7 +29,7 @@ CRaft64 has published CoreMark, Embench-IoT, and UnixBench data for SpacemiT K3.
 - [`workloads/`](workloads/): upstream test references, run configurations, and minimal adapters by guest ISA.
 - [`schemas/`](schemas/): data schemas for projects, platforms, environments, suites, and results.
 - [`scripts/validate_data.py`](scripts/validate_data.py): validates structured data and references.
-- [`scripts/build_site.py`](scripts/build_site.py): generates the static performance leaderboard.
+- [`scripts/build_site.py`](scripts/build_site.py): generates the static leaderboard.
 
 ## Validate and preview locally
 
