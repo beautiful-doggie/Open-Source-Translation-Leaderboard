@@ -13,8 +13,7 @@ command: FILL_IN
 tested_at: "2026-12-19"
 tester: FILL_IN
 repeat_count: 1
-source_level: B
-review_status: Pending verification
+review_status: Unverified
 summary: FILL_IN
 evidence:
   - kind: log

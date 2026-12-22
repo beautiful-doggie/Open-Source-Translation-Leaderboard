@@ -14,14 +14,18 @@ class BuildSiteTests(unittest.TestCase):
         self.assertEqual(generated, output_dir / "index.html")
         return generated.read_text(encoding="utf-8")
 
-    def test_renders_k3_upstream_metrics_and_source_label(self):
+    def test_renders_k3_upstream_metrics_and_verification_label(self):
         with tempfile.TemporaryDirectory() as directory:
             html = self.build(Path(directory))
 
         self.assertIn("10,304.45", html)
         self.assertIn("95.85", html)
         self.assertIn("75.0%", html)
-        self.assertIn("Upstream-reported", html)
+        self.assertIn("<th>Verification</th>", html)
+        self.assertIn("Unverified", html)
+        self.assertNotIn("Upstream-reported", html)
+        self.assertNotIn("SpacemiT verified", html)
+        self.assertNotIn("<th>Source</th>", html)
         self.assertNotIn("Not independently tested by SpacemiT", html)
         self.assertNotIn("<th>Review</th>", html)
         self.assertNotIn("Pending verification", html)
@@ -56,6 +60,7 @@ class BuildSiteTests(unittest.TestCase):
             "Fixed 2K seeds",
             "19 workloads at GSF=100",
             "UnixBench v6.0.1; one copy",
+            "Upstream-reported",
         ):
             self.assertNotIn(removed, html)
         self.assertIn("Platform performance", html)

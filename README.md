@@ -14,11 +14,11 @@ View the [K1/K3 performance leaderboard](https://beautiful-doggie.github.io/Open
 | [Box64](https://github.com/ptitSeb/box64) | x86-64 → RV64 | Linux userspace dynamic translation | Active | [Repository](https://github.com/ptitSeb/box64) |
 | [CRaft64](https://github.com/Kingfish404/craft64) | AArch64 → RV64 | Linux userspace JIT and interpreter | Active | [Repository](https://github.com/Kingfish404/craft64) |
 
-Project names, ISAs, runtime models, upstream maintenance information, and links are maintained in [`data/projects/`](data/projects/). SpacemiT has not yet completed independent K1/K3 board tests. The repository separately records CRaft64's upstream-published K3 results as source level D (public information); these are not SpacemiT test results.
+Project names, ISAs, runtime models, upstream maintenance information, and links are maintained in [`data/projects/`](data/projects/). Upstream-published results are recorded directly as results, and each result is marked either `Verified` (verified by SpacemiT) or `Unverified`. The CRaft64 K3 results currently recorded come from upstream documentation and are `Unverified`; independent SpacemiT K1/K3 board tests are still pending.
 
-## Upstream-published results
+## Recorded results
 
-CRaft64 has published CoreMark, Embench-IoT, and UnixBench data for SpacemiT K3. The records are in [`data/results/`](data/results/) and link to benchmark documents pinned to an upstream commit. They provide a traceable reference point, not an independent SpacemiT test conclusion.
+CRaft64 has published CoreMark, Embench-IoT, and UnixBench data for SpacemiT K3. The records are in [`data/results/`](data/results/) and link to benchmark documents pinned to an upstream commit. They are recorded as actual results with `Unverified` status until SpacemiT verifies them.
 
 ## Repository contents
 
@@ -26,7 +26,7 @@ CRaft64 has published CoreMark, Embench-IoT, and UnixBench data for SpacemiT K3.
 - [`data/platforms/`](data/platforms/): K1 and K3 platform definitions.
 - [`data/environments/`](data/environments/): board, OS, kernel, and toolchain records. The upstream-published CRaft64 K3 environment is recorded; complete K1 details remain to be contributed.
 - [`data/suites/`](data/suites/): versioned test-suite definitions and upstream test entry points.
-- [`data/results/`](data/results/): structured results, including CRaft64 upstream-published data. Independent SpacemiT results can be contributed later.
+- [`data/results/`](data/results/): structured test results, currently including CRaft64's upstream-published K3 data. Independent SpacemiT results can be contributed later.
 - [`data/evidence/`](data/evidence/): evidence indexes, stable links, and SHA-256 checksums.
 - [`workloads/`](workloads/): upstream test references, run configurations, and minimal adapters by guest ISA.
 - [`schemas/`](schemas/): data schemas for projects, platforms, environments, suites, and results.

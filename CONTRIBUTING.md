@@ -23,7 +23,7 @@ Thank you for contributing to the SpacemiT Open-Source Translation Leaderboard. 
 3. **Complete environment:** Record project version, board, firmware, OS, kernel, CPU extensions, command, and dependencies.
 4. **Traceable evidence:** Provide stable links and SHA-256 checksums. Publish large logs through GitHub Releases or object storage.
 5. **Keep comparisons fair:** Do not combine data across different K1/K3 platforms, guest ISAs, runtime modes, or workloads.
-6. **Two review states:** `Pending verification` and `Verified`. External submissions default to pending; content directly provided or confirmed by an upstream maintainer is marked verified.
+6. **Two verification states:** `Verified` (verified by SpacemiT) and `Unverified`. Upstream-published results and external submissions default to `Unverified`; SpacemiT sets `Verified` after review.
 
 ## Submission process
 
@@ -53,7 +53,7 @@ python3 -m unittest discover -s tests -v
 
 - Data files pass schema and reference validation.
 - No restricted software, credentials, personal data, or unlicensed large files are included.
-- Source level and review status are correct.
+- Verification status is correct.
 - Each result is traceable to a version, environment, command, and evidence.
 
 SpacemiT CI checks formatting, fields, references, and fixture rules. It does not determine technical conclusions or replace human verification.

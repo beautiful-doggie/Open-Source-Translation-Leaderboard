@@ -47,14 +47,10 @@ def format_number(value: Any) -> str:
     return esc(value)
 
 
-def source_label(source_level: str) -> tuple[str, str]:
-    labels = {
-        "A": ("SpacemiT tested", "source-a"),
-        "B": ("Community submitted", "source-b"),
-        "C": ("Upstream maintainer confirmed", "source-c"),
-        "D": ("Upstream-reported", "source-d"),
-    }
-    return labels.get(source_level, ("Source unverified", "source-unknown"))
+def verification_label(review_status: str) -> tuple[str, str]:
+    if review_status == "Verified":
+        return "SpacemiT verified", "status-verified"
+    return "Unverified", "status-unverified"
 
 
 def result_metric_rows(results: list[dict[str, Any]]) -> str:
@@ -64,7 +60,9 @@ def result_metric_rows(results: list[dict[str, Any]]) -> str:
         for field, (label, unit, direction) in METRIC_FIELDS.items():
             if field not in metrics:
                 continue
-            source, source_class = source_label(result.get("source_level", ""))
+            verification, verification_class = verification_label(
+                result.get("review_status", "Unverified")
+            )
             relative = metrics.get("percent_native")
             relative_text = f"{relative:.1f}% native" if isinstance(relative, (int, float)) else "—"
             rows.append(
@@ -72,7 +70,7 @@ def result_metric_rows(results: list[dict[str, Any]]) -> str:
                 f"<th scope=\"row\">{esc(label)}</th>"
                 f"<td class=\"metric-value\">{format_number(metrics[field])} <span>{esc(unit)}</span></td>"
                 f"<td>{relative_text}</td>"
-                f"<td><span class=\"source-badge {source_class}\">{source}</span></td>"
+                f"<td><span class=\"status-badge {verification_class}\">{verification}</span></td>"
                 "</tr>"
             )
     return "\n".join(rows)
@@ -99,7 +97,7 @@ def project_panel(project: dict[str, Any], platform_id: str, results: list[dict[
         else:
             content = (
                 '<div class="table-wrap"><table><thead><tr>'
-                "<th>Benchmark</th><th>Translated result</th><th>vs. native</th><th>Source</th>"
+                "<th>Benchmark</th><th>Translated result</th><th>vs. native</th><th>Verification</th>"
                 f"</tr></thead><tbody>{table_rows}</tbody></table></div>"
             )
     else:

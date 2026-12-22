@@ -20,7 +20,6 @@
     "tested_at",
     "tester",
     "repeat_count",
-    "source_level",
     "review_status",
     "summary",
     "evidence"
@@ -97,17 +96,9 @@
       "type": "integer",
       "minimum": 1
     },
-    "source_level": {
-      "enum": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ]
-    },
     "review_status": {
       "enum": [
-        "Pending verification",
+        "Unverified",
         "Verified"
       ]
     },
@@ -150,26 +141,5 @@
         }
       }
     }
-  },
-  "allOf": [
-    {
-      "if": {
-        "properties": {
-          "source_level": {
-            "const": "C"
-          }
-        },
-        "required": [
-          "source_level"
-        ]
-      },
-      "then": {
-        "properties": {
-          "review_status": {
-            "const": "Verified"
-          }
-        }
-      }
-    }
-  ]
+  }
 }

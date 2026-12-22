@@ -11,11 +11,10 @@ guest_isa: aarch64
 outcome: pass
 command: "Upstream command: make embench-test; runs 19 Embench-IoT workloads at GSF=100 and records fresh/reused series. The original command log was not published with the summary."
 tested_at: "2026-12-21"
-tester: CRaft64 upstream benchmark documentation (public information)
+tester: CRaft64 upstream benchmark documentation
 repeat_count: 3
-source_level: D
-review_status: Pending verification
-summary: Upstream reports a reused Embench-IoT geometric mean of 95.85 ms on SpacemiT K3 versus 62.76 ms on native RV64 (65.5% of native). This repository has not independently reproduced the result; tested_at is the date the documentation was checked.
+review_status: Unverified
+summary: Upstream reports a reused Embench-IoT geometric mean of 95.85 ms on SpacemiT K3 versus 62.76 ms on native RV64 (65.5% of native). Not yet verified by SpacemiT; tested_at is the date the upstream documentation was checked.
 metrics:
   board: SpacemiT K3
   workload_count: 19

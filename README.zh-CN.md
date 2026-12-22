@@ -14,11 +14,11 @@
 | [Box64](https://github.com/ptitSeb/box64) | x86-64 → RV64 | Linux 用户态动态转译 | 活跃 | [仓库](https://github.com/ptitSeb/box64) |
 | [CRaft64](https://github.com/Kingfish404/craft64) | AArch64 → RV64 | Linux 用户态 JIT 与解释器 | 活跃 | [仓库](https://github.com/Kingfish404/craft64) |
 
-软件名称、来宾与主机 ISA、运行形态、上游维护状态及上游链接均按各项目档案整理，档案和最近核查日期见 [`data/projects/`](data/projects/)。K1、K3 的进迭时空板端复测仍待开展；仓库已单独录入 CRaft64 上游公开的 K3 结果，来源等级为 D（公开资料），不等同于进迭时空官方复测。
+软件名称、来宾与主机 ISA、运行形态、上游维护状态及上游链接均按各项目档案整理，档案和最近核查日期见 [`data/projects/`](data/projects/)。上游公开结果直接作为实际结果录入，每条结果只区分 `Verified`（进迭时空已验证）和 `Unverified`（未验证）两种状态。当前已录入 CRaft64 上游公开的 K3 结果，状态为 `Unverified`；K1、K3 的进迭时空板端独立测试仍待开展。
 
-## 已录入的上游公开结果
+## 已录入的结果
 
-CRaft64 上游在 SpacemiT K3 上公开了 CoreMark、Embench-IoT 和 UnixBench 数据。对应记录位于 [`data/results/`](data/results/)，并链接到固定 commit 的上游 benchmark 文档；这些数据用于建立可复核的起点，不作为进迭时空官方实测结论。
+CRaft64 上游在 SpacemiT K3 上公开了 CoreMark、Embench-IoT 和 UnixBench 数据。对应记录位于 [`data/results/`](data/results/)，并链接到固定 commit 的上游 benchmark 文档，已作为实际结果录入，进迭时空已验证前状态为 `Unverified`。
 
 ## 仓库内容
 
@@ -26,7 +26,7 @@ CRaft64 上游在 SpacemiT K3 上公开了 CoreMark、Embench-IoT 和 UnixBench 
 - [`data/platforms/`](data/platforms/)：K1、K3 平台定义。
 - [`data/environments/`](data/environments/)：板卡、系统、内核和工具链环境记录；已登记 CRaft64 上游公开的 K3 环境，K1 完整环境仍待补充。
 - [`data/suites/`](data/suites/)：版本化测试集定义；已登记三项目上游测试入口。
-- [`data/results/`](data/results/)：逐条保存的结构化测试结果；当前包含 CRaft64 上游公开结果，进迭时空复测结果待后续提交。
+- [`data/results/`](data/results/)：逐条保存的结构化测试结果；当前已录入 CRaft64 上游公开的 K3 结果，进迭时空独立测试结果待后续提交。
 - [`data/evidence/`](data/evidence/)：测试证据索引、稳定链接和 SHA-256 校验信息。
 - [`workloads/`](workloads/)：按来宾 ISA 整理的上游测试引用、执行配置和必要适配说明。
 - [`schemas/`](schemas/)：项目、平台、环境、测试集和结果的数据格式定义。

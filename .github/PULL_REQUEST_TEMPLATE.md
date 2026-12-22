@@ -7,8 +7,7 @@
 - Projects:
 - Platform: K1 / K3 / N/A
 - Evidence links:
-- Source level: A / B / C / D
-- Review status: Pending verification / Verified
+- Verification status: Verified / Unverified
 
 ## Pre-submission checklist
 

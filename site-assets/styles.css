@@ -25,7 +25,7 @@ thead th { color: #4d5964; font-weight: 600; }
 tbody th { font-weight: 500; }
 .metric-value { font-variant-numeric: tabular-nums; font-weight: 600; }
 .metric-value span { color: #4d5964; font-weight: 400; }
-.source-badge { display: block; }
+.status-badge { display: block; }
 .empty-state { padding: 10px 0; color: #4d5964; font-size: 13px; }
 .task-link { margin-left: 8px; color: #075c9b; text-decoration: underline; }
 .result-note { margin: 0; padding: 6px 10px; color: #4d5964; font-size: 12px; }
