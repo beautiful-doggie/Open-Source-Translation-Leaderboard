@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for contributing to the SpacemiT Open-Source Translation Leaderboard. You can add project information, rerun an upstream test, or correct a result without changing translator source code.
+Thank you for contributing to the SpacemiT Open-Source Translation Leaderboard. You can add project information, submit an application run or test result, or correct a result without changing translator source code.
 
 ## Open contribution tasks
 

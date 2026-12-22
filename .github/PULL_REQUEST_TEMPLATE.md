@@ -6,13 +6,15 @@
 
 - Projects:
 - Platform: K1 / K3 / N/A
+- Software run:
+- Test type and outcome:
 - Evidence links:
 - Verification status: Verified / Unverified
 
 ## Pre-submission checklist
 
 - [ ] No translator source mirrors or restricted files without permission are included.
-- [ ] Upstream tests are preferred; their version and license are recorded.
+- [ ] Upstream tests are preferred; the version and license or source of each workload are recorded.
 - [ ] K1 and K3 data are recorded separately.
 - [ ] No emulated result is presented as a real board result.
 - [ ] `python3 scripts/validate_data.py` has been run.

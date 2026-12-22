@@ -43,6 +43,18 @@ body:
         - Stability
     validations:
       required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Result
+      options:
+        - Pass
+        - Partial
+        - Fail
+        - Blocked
+        - Untested
+    validations:
+      required: true
   - type: textarea
     id: environment
     attributes:
@@ -60,7 +72,7 @@ body:
   - type: textarea
     id: evidence
     attributes:
-      label: Result and evidence
+      label: Observed behavior and evidence
       description: Describe what worked, what failed, and any supporting metrics. Provide stable links, SHA-256 checksums, and related upstream issues or pull requests.
     validations:
       required: true

@@ -1,6 +1,6 @@
 # Test workloads
 
-Workloads primarily use upstream regression tests, self-tests, and benchmarks. SpacemiT does not reimplement complete upstream test suites.
+Workloads can include applications run through a translator as well as upstream regression tests, self-tests, and benchmarks. SpacemiT does not reimplement complete upstream test suites.
 
 This directory contains the upstream references and run configuration used by SpacemiT:
 

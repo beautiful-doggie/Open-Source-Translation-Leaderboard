@@ -27,6 +27,10 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn("Unverified", html)
         self.assertNotIn("SpacemiT verified", html)
         self.assertNotIn("<th>Source</th>", html)
+        self.assertNotIn("<th>Review</th>", html)
+        self.assertNotIn("Upstream-reported", html)
+        self.assertNotIn("Pending verification", html)
+        self.assertNotIn("Not independently tested by SpacemiT", html)
         self.assertIn('lang="en"', html)
 
     def test_shows_contribution_task_for_projects_without_platform_data(self):
