@@ -43,6 +43,6 @@ body:
     id: evidence
     attributes:
       label: Sources
-      description: Link to READMEs, releases, issues, documentation, or tests. Identify any unverified details.
+      description: Link to READMEs, releases, issues, documentation, or tests. Identify any details not confirmed by upstream sources.
     validations:
       required: true

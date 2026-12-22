@@ -43,6 +43,11 @@ EVIDENCE_LABELS = {
     "upstream-link": "Upstream link",
 }
 
+RESULT_SOURCE_LABELS = {
+    "upstream-repository": ("Upstream repository", "source-upstream-repository"),
+    "contributor": ("Contributor", "source-contributor"),
+}
+
 
 def load_documents(directory: Path) -> list[dict[str, Any]]:
     documents = []
@@ -70,10 +75,11 @@ def format_number(value: Any) -> str:
     return esc(value)
 
 
-def verification_label(verification_status: str) -> tuple[str, str]:
-    if verification_status == "Verified":
-        return "SpacemiT verified", "status-verified"
-    return "Unverified", "status-unverified"
+def result_source_label(result_source: str) -> tuple[str, str]:
+    return RESULT_SOURCE_LABELS.get(
+        result_source,
+        (result_source or "Unknown", "source-unknown"),
+    )
 
 
 def supporting_data_items(result: dict[str, Any]) -> list[str]:
@@ -141,8 +147,8 @@ def result_rows(results: list[dict[str, Any]]) -> str:
         test_type = TEST_TYPE_LABELS.get(test_type_key, test_type_key)
         outcome_key = str(result.get("outcome", "untested"))
         outcome = OUTCOME_LABELS.get(outcome_key, outcome_key)
-        verification, verification_class = verification_label(
-            str(result.get("verification_status", "Unverified"))
+        source, source_class = result_source_label(
+            str(result.get("result_source", ""))
         )
         summary = str(result.get("summary", ""))
         rows.append(
@@ -152,7 +158,7 @@ def result_rows(results: list[dict[str, Any]]) -> str:
             f"<td class=\"result-cell\"><span class=\"outcome-badge outcome-{esc(outcome_key)}\">{esc(outcome)}</span>"
             f"<p class=\"result-summary\">{esc(summary)}</p></td>"
             f"<td class=\"supporting-data\">{supporting_data_cell(result)}</td>"
-            f"<td><span class=\"status-badge {verification_class}\">{esc(verification)}</span></td>"
+            f"<td><span class=\"source-badge {source_class}\">{esc(source)}</span></td>"
             "</tr>"
         )
     return "\n".join(rows)
@@ -172,7 +178,7 @@ def project_panel(project: dict[str, Any], platform_id: str, results: list[dict[
     if project_results:
         content = (
             '<div class="table-wrap"><table><thead><tr>'
-            "<th>Software</th><th>Type</th><th>Result</th><th>Supporting data</th><th>Verification</th>"
+            "<th>Software</th><th>Type</th><th>Result</th><th>Supporting data</th><th>Source</th>"
             f"</tr></thead><tbody>{result_rows(project_results)}</tbody></table></div>"
         )
     else:

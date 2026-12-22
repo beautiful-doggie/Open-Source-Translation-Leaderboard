@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Results submitted by external developers default to “Unverified” until verified by SpacemiT. Prefer upstream tests and keep reproducible evidence.
+        Upstream-published results are recorded with “Upstream repository” as the source. Accepted developer submissions are shown with “Contributor” as the source once merged. Prefer upstream tests and keep reproducible evidence.
   - type: input
     id: project
     attributes:

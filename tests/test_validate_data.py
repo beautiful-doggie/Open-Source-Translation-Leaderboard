@@ -29,7 +29,7 @@ def valid_result(**overrides):
         "tested_at": "2026-12-19",
         "tester": "example",
         "repeat_count": 1,
-        "verification_status": "Unverified",
+        "result_source": "upstream-repository",
         "summary": "Example smoke result",
         "evidence": [
             {
@@ -58,15 +58,15 @@ class ValidateRepositoryTests(unittest.TestCase):
     def test_shipped_repository_is_valid(self):
         self.assertEqual(validate_repository(REPO_ROOT), [])
 
-    def test_rejects_unsupported_verification_status(self):
+    def test_rejects_unsupported_result_source(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.copy_repository_skeleton(root)
-            self.write_result(root, valid_result(verification_status="Unreviewed"))
+            self.write_result(root, valid_result(result_source="SpacemiT"))
 
             errors = validate_repository(root)
 
-            self.assertTrue(any("verification_status" in error for error in errors))
+            self.assertTrue(any("result_source" in error for error in errors))
 
     def test_requires_software_field(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -80,13 +80,25 @@ class ValidateRepositoryTests(unittest.TestCase):
 
             self.assertTrue(any("software" in error for error in errors))
 
+    def test_requires_result_source_field(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.copy_repository_skeleton(root)
+            result = valid_result()
+            del result["result_source"]
+            self.write_result(root, result)
+
+            errors = validate_repository(root)
+
+            self.assertTrue(any("result_source" in error for error in errors))
+
     def test_rejects_removed_source_level(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.copy_repository_skeleton(root)
             self.write_result(
                 root,
-                valid_result(source_level="D", verification_status="Unverified"),
+                valid_result(source_level="D"),
             )
 
             errors = validate_repository(root)

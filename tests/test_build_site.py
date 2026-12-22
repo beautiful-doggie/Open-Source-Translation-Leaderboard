@@ -14,7 +14,7 @@ class BuildSiteTests(unittest.TestCase):
         self.assertEqual(generated, output_dir / "index.html")
         return generated.read_text(encoding="utf-8")
 
-    def test_renders_k3_upstream_metrics_and_verification_label(self):
+    def test_renders_k3_upstream_metrics_and_source_label(self):
         with tempfile.TemporaryDirectory() as directory:
             html = self.build(Path(directory))
 
@@ -23,14 +23,14 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn("75.0%", html)
         self.assertIn("<th>Software</th>", html)
         self.assertIn("CoreMark", html)
-        self.assertIn("<th>Verification</th>", html)
-        self.assertIn("Unverified", html)
-        self.assertNotIn("SpacemiT verified", html)
-        self.assertNotIn("<th>Source</th>", html)
+        self.assertIn("<th>Source</th>", html)
+        self.assertIn("Upstream repository", html)
+        self.assertNotIn("<th>Verification</th>", html)
+        self.assertNotIn("Unverified", html)
         self.assertNotIn("<th>Review</th>", html)
         self.assertNotIn("Upstream-reported", html)
-        self.assertNotIn("Pending verification", html)
         self.assertNotIn("Not independently tested by SpacemiT", html)
+        self.assertNotIn("tested_at", html)
         self.assertIn('lang="en"', html)
 
     def test_shows_contribution_task_for_projects_without_platform_data(self):
@@ -92,7 +92,7 @@ class BuildSiteTests(unittest.TestCase):
                 "suite_version: '1.0.0'\nproject_version: abc1234\nsoftware: Firefox\n"
                 "test_type: compatibility\nguest_isa: x86-64\noutcome: partial\n"
                 "command: box64 firefox\ntested_at: '2026-12-22'\ntester: community\n"
-                "repeat_count: 1\nverification_status: Verified\n"
+                "repeat_count: 1\nresult_source: contributor\n"
                 "summary: Renders pages and opens menus; video playback fails.\n"
                 "metrics:\n  load_time_s: 4.2\n"
                 "evidence:\n  - kind: log\n    url: https://example.com/firefox.log\n"
@@ -108,7 +108,8 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn("Renders pages and opens menus; video playback fails.", html)
         self.assertIn("load_time_s: 4.2", html)
         self.assertIn("https://example.com/firefox.log", html)
-        self.assertIn("SpacemiT verified", html)
+        self.assertIn("Contributor", html)
+        self.assertNotIn("Unverified", html)
         self.assertIn("Log ↗", html)
 
     def test_escapes_yaml_text_before_inserting_into_html(self):
@@ -138,7 +139,7 @@ class BuildSiteTests(unittest.TestCase):
                 "software: '<script>alert(2)</script>'\n"
                 "test_type: compatibility\nguest_isa: x86-64\noutcome: pass\n"
                 "command: demo\ntested_at: '2026-12-22'\ntester: demo\n"
-                "repeat_count: 1\nverification_status: Unverified\n"
+                "repeat_count: 1\nresult_source: upstream-repository\n"
                 "summary: '<b>works</b>'\n"
                 "evidence:\n  - kind: log\n    url: https://example.com/log?a=1&b=2\n"
                 f"    sha256: {'a' * 64}\n",

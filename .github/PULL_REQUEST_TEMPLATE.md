@@ -9,7 +9,7 @@
 - Software run:
 - Test type and outcome:
 - Evidence links:
-- Verification status: Verified / Unverified
+- Result source: Upstream repository / Contributor
 
 ## Pre-submission checklist
 
@@ -17,5 +17,6 @@
 - [ ] Upstream tests are preferred; the version and license or source of each workload are recorded.
 - [ ] K1 and K3 data are recorded separately.
 - [ ] No emulated result is presented as a real board result.
+- [ ] Result source is correct.
 - [ ] `python3 scripts/validate_data.py` has been run.
 - [ ] `python3 -m unittest discover -s tests -v` has been run.

@@ -14,8 +14,8 @@ command: "Upstream command: make coremark-test; fixed 2K performance seeds, cali
 tested_at: "2026-12-21"
 tester: CRaft64 upstream benchmark documentation
 repeat_count: 3
-verification_status: Unverified
-summary: Upstream reports 10,304.45 translated CoreMark iter/s on SpacemiT K3 versus 13,731.02 iter/s for native RV64 (75.0% of native). Not yet verified by SpacemiT; tested_at is the date the upstream documentation was checked.
+result_source: upstream-repository
+summary: Upstream reports 10,304.45 translated CoreMark iter/s on SpacemiT K3 versus 13,731.02 iter/s for native RV64 (75.0% of native).
 metrics:
   board: SpacemiT K3
   translated_iter_per_s: 10304.45

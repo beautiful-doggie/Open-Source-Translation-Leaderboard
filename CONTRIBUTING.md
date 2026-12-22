@@ -24,7 +24,7 @@ Thank you for contributing to the SpacemiT Open-Source Translation Leaderboard. 
 3. **Complete environment:** Record project version, board, firmware, OS, kernel, CPU extensions, command, and dependencies.
 4. **Traceable evidence:** Provide stable links and SHA-256 checksums. Publish large logs through GitHub Releases or object storage.
 5. **Keep comparisons fair:** Do not combine data across different K1/K3 platforms, guest ISAs, runtime modes, or workloads.
-6. **Two verification states:** `Verified` (verified by SpacemiT) and `Unverified`. Upstream-published results and external submissions default to `Unverified`; SpacemiT sets `Verified` after verification.
+6. **Result source:** Use `upstream-repository` for results recorded from an upstream repository's documentation, releases, or published data, and `contributor` for results merged from a developer pull request.
 
 ## Submission process
 
@@ -34,13 +34,13 @@ For projects not yet listed, SpacemiT may contact upstream maintainers; project 
 
 1. Add or update a project YAML file in `data/projects/`.
 2. Provide the official repository, license, guest ISA, runtime model, maintenance status, and date last checked.
-3. Use `Unknown` for fields that cannot be verified; do not guess.
+3. Use `Unknown` when upstream sources do not provide a value; do not guess.
 
 ### Submit test results
 
 1. Copy `data/environments/_template.yaml` and `data/results/_template.yaml`.
 2. Save environment and result records under `data/environments/` and `data/results/`.
-3. Record what software was run in `software`, the observed behavior in `outcome` and `summary`, and supporting data in `metrics` and `evidence`.
+3. Record what software was run in `software`, the observed behavior in `outcome` and `summary`, supporting data in `metrics` and `evidence`, and the attribution in `result_source`.
 4. Give each result a unique ID; do not overwrite history.
 5. Publish large files through GitHub Releases or object storage and provide a stable URL and SHA-256.
 6. Run local checks:
@@ -55,7 +55,7 @@ python3 -m unittest discover -s tests -v
 
 - Data files pass schema and reference validation.
 - No restricted software, credentials, personal data, or unlicensed large files are included.
-- Verification status is correct.
+- Result source is correct.
 - Each result is traceable to a version, environment, command, software run, and evidence.
 
-SpacemiT CI checks formatting, fields, references, and fixture rules. It does not determine technical conclusions or replace human verification.
+SpacemiT CI checks formatting, fields, references, and fixture rules. It does not determine technical conclusions or replace maintainer review.

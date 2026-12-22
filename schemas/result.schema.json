@@ -21,7 +21,7 @@
     "tested_at",
     "tester",
     "repeat_count",
-    "verification_status",
+    "result_source",
     "summary",
     "evidence"
   ],
@@ -101,10 +101,10 @@
       "type": "integer",
       "minimum": 1
     },
-    "verification_status": {
+    "result_source": {
       "enum": [
-        "Unverified",
-        "Verified"
+        "upstream-repository",
+        "contributor"
       ]
     },
     "summary": {
