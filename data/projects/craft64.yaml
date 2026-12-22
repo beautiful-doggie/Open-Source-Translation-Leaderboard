@@ -17,7 +17,7 @@ upstream:
 last_checked: "2026-12-21"
 k1_stage: not-started
 k3_stage: not-started
-notes: First-wave project. Upstream publishes K1/K3 environment notes and CoreMark, Embench-IoT, and UnixBench results. Keep AArch64 → RV64 as a separate track. Upstream-published results are recorded directly and remain Unverified until SpacemiT verifies them.
+notes: Upstream publishes K1/K3 environment notes and CoreMark, Embench-IoT, and UnixBench results. AArch64 → RV64 is tracked separately.
 contribution_issue: https://github.com/beautiful-doggie/Open-Source-Translation-Leaderboard/issues/3
 sources:
   - https://github.com/Kingfish404/craft64

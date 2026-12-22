@@ -17,7 +17,7 @@ upstream:
 last_checked: "2026-12-21"
 k1_stage: not-started
 k3_stage: not-started
-notes: First-wave project. Upstream provides an RV64 build option and basic ctest tests; K1/K3 board results remain to be reproduced by SpacemiT or the community.
+notes: Upstream provides an RV64 build option and basic ctest tests.
 contribution_issue: https://github.com/beautiful-doggie/Open-Source-Translation-Leaderboard/issues/1
 sources:
   - https://github.com/ptitSeb/box64
