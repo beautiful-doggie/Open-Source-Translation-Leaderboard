@@ -49,7 +49,7 @@ When adding a suite file, set `layer` to `shared` or `project`. Results referenc
 
 1. Copy `data/environments/_template.yaml` and `data/results/_template.yaml`.
 2. Save environment and result records under `data/environments/` and `data/results/`.
-3. Choose a path in the [result guide](data/results/README.md). For a tool-driven application outside a suite, omit the binding. For a suite-driven run, identify the published suite, version and workload or compatibility case. Use the [suite guide](data/suites/README.md) for measurement requirements.
+3. Choose how to contribute. [Share an app run](data/results/README.md) to report software you ran and observed behavior. [Run a test suite](data/suites/README.md) to follow a published suite version and identify its workload or compatibility case.
 4. Record what software was run in `software`, the observed behavior in `outcome` and `summary`, supporting data in `metrics` and `evidence`, and the attribution in `result_source`.
 5. Give each result a unique ID. Link corrections to the current record with `supersedes` and preserve the old file.
 6. Publish large files through GitHub Releases or object storage and provide a stable URL and SHA-256.

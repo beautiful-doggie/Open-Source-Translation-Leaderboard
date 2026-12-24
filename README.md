@@ -20,7 +20,7 @@ CRaft64 has published CoreMark, Embench-IoT, and UnixBench data for SpacemiT K3.
 
 Current active suites are `project` layer baselines. `shared` suites will be added once a common, versioned case list is approved for cross-tool comparison.
 
-Every project card has a **Submit result** link. [Tool-driven submissions](data/results/README.md) can document an extra application without changing suite coverage. [Suite-driven submissions](data/suites/README.md) use a fixed list of cases. The page shows compatibility, performance, stability, adaptation and application coverage separately. Only comparable shared workloads receive metric ranks. There is no overall score.
+Every project card has a **Submit result** link. Choose the path that matches what you have ready. [Share an app run](data/results/README.md) to report software you have run on K1 or K3, with observed behavior and evidence. [Run a test suite](data/suites/README.md) to follow a published, versioned case list and contribute comparable results. Only comparable shared workloads receive metric ranks, with no overall score.
 
 Hosted checks build the site. The optional [K3 hardware workflow](workloads/k3-ci.md) collects evidence for review. K1 board results are still pending.
 
@@ -37,14 +37,11 @@ Hosted checks build the site. The optional [K3 hardware workflow](workloads/k3-c
 - [`scripts/validate_data.py`](scripts/validate_data.py): validates structured data and references.
 - [`scripts/build_site.py`](scripts/build_site.py): generates the static leaderboard.
 
-## Validate and preview locally
+## Contribute a result
 
-```bash
-python3 -m pip install -r requirements.txt
-python3 scripts/validate_data.py
-python3 -m unittest discover -s tests -v
-python3 scripts/build_site.py --output-dir _site
-python3 -m http.server 8000 --directory _site
-```
+Have a K1 or K3 result to share? [Open a result submission](https://github.com/beautiful-doggie/Open-Source-Translation-Leaderboard/issues/new?template=result-submission.yml) and choose one of these paths:
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to add project records and test results.
+- **[Share an app run](data/results/README.md)** — report an application or software you ran, what worked, what did not, and link evidence.
+- **[Run a test suite](data/suites/README.md)** — follow a published suite version and report its workload or compatibility case.
+
+See the [contribution guide](CONTRIBUTING.md) for the result format and evidence requirements. To add or correct a project, [open a project submission](https://github.com/beautiful-doggie/Open-Source-Translation-Leaderboard/issues/new?template=project-submission.yml).

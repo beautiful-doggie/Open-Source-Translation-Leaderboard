@@ -3,8 +3,9 @@ id: box64-k1-smoke-001
 project_id: box64
 platform_id: k1
 environment_id: k1-example-001
-driver: tool-driven
-# For suite-driven runs or a tool run matching a published suite, include all three.
+contribution_path: app-run
+# For Run a test suite, set contribution_path: test-suite and add the suite ID, version, and workload or case ID below.
+# For Share an app run outside a suite, keep contribution_path: app-run and leave the suite fields out.
 # suite_id: box64-rv64-upstream
 # suite_version: b954f7d9
 # workload_id: box64-ctest  # or case_id for compatibility

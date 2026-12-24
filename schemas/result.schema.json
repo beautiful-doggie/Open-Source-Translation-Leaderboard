@@ -22,7 +22,7 @@
     "result_source",
     "summary",
     "evidence",
-    "driver",
+    "contribution_path",
     "software_version"
   ],
   "properties": {
@@ -155,10 +155,10 @@
       "minLength": 1,
       "pattern": "\\S"
     },
-    "driver": {
+    "contribution_path": {
       "enum": [
-        "tool-driven",
-        "suite-driven"
+        "app-run",
+        "test-suite"
       ]
     },
     "workload_id": {
@@ -198,8 +198,8 @@
         "anyOf": [
           {
             "properties": {
-              "driver": {
-                "const": "suite-driven"
+              "contribution_path": {
+                "const": "test-suite"
               }
             }
           },

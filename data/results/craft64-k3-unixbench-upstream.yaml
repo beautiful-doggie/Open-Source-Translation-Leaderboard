@@ -8,7 +8,7 @@ suite_version: c5f00583
 project_version: c5f00583259f782a2a4b86e96718df333f25b247
 software: UnixBench
 software_version: "6.0.1"
-driver: tool-driven
+contribution_path: test-suite
 workload_id: craft64-unixbench
 test_type: performance
 guest_isa: aarch64

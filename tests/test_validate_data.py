@@ -18,7 +18,7 @@ def valid_result(**overrides):
         "project_id": "box64",
         "platform_id": "k1",
         "environment_id": "k1-example-001",
-        "driver": "tool-driven",
+        "contribution_path": "app-run",
         "software_version": "1",
         "project_version": "test-commit",
         "software": "Box64 version check",
@@ -57,12 +57,12 @@ class ValidateRepositoryTests(unittest.TestCase):
             encoding="utf-8",
         )
 
-    def test_tool_only_application_and_versioned_case_are_both_valid(self):
+    def test_app_run_and_versioned_suite_case_are_both_valid(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.copy_repository_skeleton(root)
             self.write_result(root, valid_result(software="Firefox", test_type="compatibility"))
-            result = valid_result(id="ctest", driver="suite-driven", test_type="compatibility",
+            result = valid_result(id="ctest", contribution_path="test-suite", test_type="compatibility",
                                   suite_id="box64-rv64-upstream", suite_version="b954f7d9",
                                   case_id="box64-ctest", outcome="blocked", repeat_count=0)
             self.write_result(root, result)
@@ -76,7 +76,7 @@ class ValidateRepositoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.copy_repository_skeleton(root)
-            result = valid_result(driver="suite-driven", test_type="compatibility",
+            result = valid_result(contribution_path="test-suite", test_type="compatibility",
                                   suite_id="box64-rv64-upstream", suite_version="b954f7d9",
                                   workload_id="box64-ctest")
             for change, message in [
@@ -92,7 +92,7 @@ class ValidateRepositoryTests(unittest.TestCase):
                 with self.subTest(change=change):
                     self.write_result(root, {**result, **change})
                     self.assertTrue(any(message in e for e in validate_repository(root)))
-            for change in (dict(driver="suite-driven"), dict(case_id="orphan"),
+            for change in (dict(contribution_path="test-suite"), dict(case_id="orphan"),
                            dict(suite_id="missing"), dict(test_type="stability")):
                 self.write_result(root, valid_result(**change))
                 self.assertTrue(validate_repository(root))
@@ -118,6 +118,15 @@ class ValidateRepositoryTests(unittest.TestCase):
 
     def test_shipped_repository_is_valid(self):
         self.assertEqual(validate_repository(REPO_ROOT), [])
+
+    def test_requires_contribution_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.copy_repository_skeleton(root)
+            result = valid_result()
+            del result["contribution_path"]
+            self.write_result(root, result)
+            self.assertTrue(any("contribution_path" in error for error in validate_repository(root)))
 
     def test_rejects_unsupported_result_source(self):
         with tempfile.TemporaryDirectory() as directory:

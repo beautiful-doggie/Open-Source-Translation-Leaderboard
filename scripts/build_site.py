@@ -125,7 +125,7 @@ def result_rows(results, suites, ranks):
         kind = result["test_type"]
         status = result["outcome"]
         source, source_class = result_source_label(result["result_source"])
-        driver = "Suite-driven" if result.get("driver") == "suite-driven" else "Tool-driven"
+        path_label = "Run a test suite" if result.get("contribution_path") == "test-suite" else "Share an app run"
         workload = {}
         binding = ""
         if case_id(result):
@@ -147,7 +147,7 @@ def result_rows(results, suites, ranks):
         rows.append(
             "<tr>"
             f'<th scope="row">{esc(result["software"])}<small>Version {esc(result.get("software_version", "unknown"))}</small></th>'
-            f'<td>{esc(kind.title())}<small>{driver}</small>{binding}</td>'
+            f'<td>{esc(kind.title())}<small>{path_label}</small>{binding}</td>'
             f'<td class="result-cell"><span class="outcome-badge outcome-{esc(status)}">'
             f'{esc(OUTCOME_LABELS[status])}</span> · Runs {esc(result["repeat_count"])}'
             f'<p class="result-summary">{esc(result["summary"])}</p>'

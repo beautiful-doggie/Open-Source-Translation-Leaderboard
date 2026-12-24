@@ -1,4 +1,8 @@
-# Test suite definitions
+# Run a test suite
+
+Use a published, versioned test suite to produce results that can be compared under the same cases and rules. Start by browsing the [suite definitions](./). When you have a K1/K3 run, [submit the result](https://github.com/beautiful-doggie/Open-Source-Translation-Leaderboard/issues/new?template=result-submission.yml) with its suite ID, version and workload or case ID.
+
+## Test suite definitions
 
 SpacemiT stores each versioned test suite as a YAML file. Every suite declares a `layer`:
 

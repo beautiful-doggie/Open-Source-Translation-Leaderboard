@@ -20,7 +20,7 @@ CRaft64 上游在 SpacemiT K3 上公开了 CoreMark、Embench-IoT 和 UnixBench 
 
 当前启用的测试集均为 `project` 层基线；`shared` 共享测试集将在同一赛道的公共用例清单确认后加入。
 
-每个项目卡片都有 **Submit result** 入口。[工具驱动](data/results/README.md)可直接提交应用运行记录，测试集外的应用不改变分母。[测试集驱动](data/suites/README.md)须绑定已发布版本和用例。页面分别展示兼容性、性能、稳定性、适配进度和应用覆盖。兼容性区分通过数/计划数、已测数/计划数和通过数/已测数。只有共享测试集内条件一致的性能指标才分别排名，不计算综合分。
+每个项目卡片都有 **Submit result** 入口。根据手头已有的测试选择参与方式。[分享应用运行结果（Share an app run）](data/results/README.md)可记录在 K1/K3 上运行过的软件、实际效果和证据。[运行测试集（Run a test suite）](data/suites/README.md)则按已发布的固定版本用例提交可比较的结果。页面分别展示兼容性、性能、稳定性、适配进度和应用覆盖。兼容性区分通过数/计划数、已测数/计划数和通过数/已测数。只有条件一致的共享测试集 workload 才会按指标分别排名，不设综合分。
 
 上游公开数据标记为 Upstream repository，开发者实测与真机 CI 结果经 PR 合并后标记为 Contributor。仓库校验与 [K3 真机采集](workloads/k3-ci.md)独立运行。K1 板端实测仍待开展。
 
@@ -37,14 +37,11 @@ CRaft64 上游在 SpacemiT K3 上公开了 CoreMark、Embench-IoT 和 UnixBench 
 - [`scripts/validate_data.py`](scripts/validate_data.py)：检查仓库结构化数据和引用关系。
 - [`scripts/build_site.py`](scripts/build_site.py)：生成静态榜单页面。
 
-## 数据校验与本地预览
+## 贡献测试结果
 
-```bash
-python3 -m pip install -r requirements.txt
-python3 scripts/validate_data.py
-python3 -m unittest discover -s tests -v
-python3 scripts/build_site.py --output-dir _site
-python3 -m http.server 8000 --directory _site
-```
+手上有 K1/K3 的测试结果？[提交一条结果](https://github.com/beautiful-doggie/Open-Source-Translation-Leaderboard/issues/new?template=result-submission.yml)，然后选择适合的参与方式：
 
-欢迎通过 [贡献指南](CONTRIBUTING.md) 了解如何补充档案和提交测试记录。
+- **[分享应用运行结果（Share an app run）](data/results/README.md)**：记录运行了什么软件、哪些功能正常或异常，并附上证据。
+- **[运行测试集（Run a test suite）](data/suites/README.md)**：按已发布的测试集版本运行指定 workload 或兼容性用例，提交可比较的数据。
+
+数据格式和证据要求见[贡献指南](CONTRIBUTING.md)。要新增或更正项目资料，可[提交项目档案](https://github.com/beautiful-doggie/Open-Source-Translation-Leaderboard/issues/new?template=project-submission.yml)。
