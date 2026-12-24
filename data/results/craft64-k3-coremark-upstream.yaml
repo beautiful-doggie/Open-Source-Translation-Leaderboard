@@ -7,6 +7,9 @@ suite_id: craft64-aarch64-upstream
 suite_version: c5f00583
 project_version: c5f00583259f782a2a4b86e96718df333f25b247
 software: CoreMark
+software_version: "unknown"
+driver: tool-driven
+workload_id: craft64-coremark
 test_type: performance
 guest_isa: aarch64
 outcome: pass

@@ -1,11 +1,14 @@
 schema_version: 1
 id: felix86-riscv-upstream
 version: 028bc07f
+layer: project
+project_id: felix86
 status: active
 guest_isa: multi
 upstream_first: true
 workloads:
   - id: felix86-fex-tests
+    test_type: compatibility
     source_repository: https://github.com/felix86-emu/felix86
     upstream_ref: 028bc07fa227b25f71954ed827a2ff707897f2b5; tests/FEX and tests/Unit
     expected_outcome: Run upstream FEX/Unit tests on a RISC-V build; record x86 and x86-64 results separately.

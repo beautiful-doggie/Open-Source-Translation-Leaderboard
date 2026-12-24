@@ -8,6 +8,7 @@
     "schema_version",
     "id",
     "version",
+    "layer",
     "status",
     "guest_isa",
     "upstream_first",
@@ -25,6 +26,13 @@
     "version": {
       "type": "string",
       "minLength": 1
+    },
+    "layer": {
+      "enum": [
+        "shared",
+        "project"
+      ],
+      "description": "shared: common cross-tool comparison suite; project: project-specific baseline suite"
     },
     "status": {
       "enum": [
@@ -55,7 +63,8 @@
           "source_repository",
           "upstream_ref",
           "expected_outcome",
-          "license"
+          "license",
+          "test_type"
         ],
         "properties": {
           "id": {
@@ -77,12 +86,181 @@
           "license": {
             "type": "string",
             "minLength": 1
+          },
+          "test_type": {
+            "enum": [
+              "smoke",
+              "compatibility",
+              "performance",
+              "stability",
+              "build",
+              "install",
+              "launch"
+            ]
+          },
+          "software": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "software_version": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "command": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "input_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "required_metrics": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_]*$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "unit",
+                "direction"
+              ],
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "direction": {
+                  "enum": [
+                    "higher",
+                    "lower"
+                  ]
+                },
+                "native_key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            }
+          },
+          "warmup_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "repeat_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "native_required": {
+            "type": "boolean"
+          },
+          "aggregation": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "application": {
+            "type": "boolean"
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "test_type": {
+                  "const": "performance"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "required_metrics"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "test_type": {
+                  "const": "stability"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "repeat_count"
+              ]
+            }
+          }
+        ]
       }
     },
     "notes": {
       "type": "string"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "layer": {
+            "const": "project"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "project_id"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "project_id"
+          ]
+        },
+        "properties": {
+          "workloads": {
+            "items": {
+              "required": [
+                "software",
+                "software_version",
+                "command",
+                "input_sha256"
+              ],
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "test_type": {
+                        "const": "performance"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "warmup_count",
+                      "repeat_count",
+                      "aggregation"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
 }

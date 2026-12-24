@@ -6,7 +6,9 @@
 
 - Projects:
 - Platform: K1 / K3 / N/A
-- Software run:
+- Software and version, guest ISA, environment ID:
+- Tool-driven / suite-driven, suite version and workload or case ID if applicable:
+- Previous result ID for corrections:
 - Test type and outcome:
 - Evidence links:
 - Result source: Upstream repository / Contributor

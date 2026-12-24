@@ -1,11 +1,14 @@
 schema_version: 1
 id: box64-rv64-upstream
 version: b954f7d9
+layer: project
+project_id: box64
 status: active
 guest_isa: x86-64
 upstream_first: true
 workloads:
   - id: box64-ctest
+    test_type: compatibility
     source_repository: https://github.com/ptitSeb/box64
     upstream_ref: b954f7d9fb1667329198e9b2f34c37b4df55cc0a; tests/CMakeLists.txt
     expected_outcome: Run the upstream ctest baseline on an RV64 build. Record each test separately; do not infer full application compatibility from these tests.

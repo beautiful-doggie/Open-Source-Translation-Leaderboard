@@ -2,6 +2,9 @@ schema_version: 1
 id: k1-example-001
 platform_id: k1
 board: FILL_IN
+board_revision: FILL_IN
+gpu: FILL_IN
+gpu_driver: FILL_IN
 chip: SpacemiT K1
 firmware: FILL_IN
 boot_mode: FILL_IN

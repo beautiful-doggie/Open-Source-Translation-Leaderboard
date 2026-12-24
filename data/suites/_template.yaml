@@ -1,13 +1,19 @@
 schema_version: 1
 id: x86-64-smoke
 version: 0.1.0
+layer: shared
 status: draft
 guest_isa: x86-64
 upstream_first: true
 workloads:
   - id: upstream-smoke
+    test_type: compatibility
+    software: FILL_IN
+    software_version: FILL_IN
+    command: FILL_IN
+    input_sha256: FILL_IN
     source_repository: https://github.com/upstream/project
     upstream_ref: FILL_IN
     expected_outcome: FILL_IN
     license: UNKNOWN
-notes: Copy this template and provide the pinned revision, expected outcome, and license.
+notes: Copy this template, choose layer shared or project, and provide the pinned revision, expected outcome, and license.

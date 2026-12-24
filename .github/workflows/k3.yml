@@ -1,0 +1,48 @@
+name: Collect K3 evidence
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Installed K3 profile ID
+        required: true
+        type: string
+      request:
+        description: Issue or pull request URL for this run
+        required: true
+        type: string
+  schedule:
+    - cron: '17 18 * * 0'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spacemit-k3
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' && vars.K3_ENABLED == 'true'
+    environment: k3-hardware
+    runs-on: [self-hosted, linux, spacemit-k3]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check manifests
+        run: python3 scripts/validate_data.py
+      - name: Run preinstalled profile
+        env:
+          PROFILE: ${{ inputs.profile || vars.K3_WEEKLY_PROFILE }}
+          REQUEST_URL: ${{ inputs.request || vars.K3_WEEKLY_REQUEST }}
+        run: python3 scripts/collect_k3.py
+      - name: Preserve evidence including failed samples
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: k3-evidence/
+          if-no-files-found: warn

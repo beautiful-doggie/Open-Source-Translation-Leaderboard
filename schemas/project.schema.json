@@ -126,7 +126,12 @@
         "built",
         "smoke-passed",
         "tested",
-        "needs-review"
+        "needs-review",
+        "install-failed",
+        "installed",
+        "launch-failed",
+        "launched",
+        "smoke-failed"
       ]
     },
     "k3_stage": {
@@ -137,7 +142,12 @@
         "built",
         "smoke-passed",
         "tested",
-        "needs-review"
+        "needs-review",
+        "install-failed",
+        "installed",
+        "launch-failed",
+        "launched",
+        "smoke-failed"
       ]
     },
     "notes": {

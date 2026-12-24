@@ -3,10 +3,20 @@ id: box64-k1-smoke-001
 project_id: box64
 platform_id: k1
 environment_id: k1-example-001
-suite_id: x86-64-smoke
-suite_version: 0.1.0
+driver: tool-driven
+# For suite-driven runs or a tool run matching a published suite, include all three.
+# suite_id: box64-rv64-upstream
+# suite_version: b954f7d9
+# workload_id: box64-ctest  # or case_id for compatibility
+# supersedes: previous-result-id
 project_version: FILL_IN
 software: FILL_IN
+software_version: FILL_IN
+# run_mode: jit
+# input_sha256: FILL_IN
+# warmup_count: 1
+# aggregation: median
+# metrics: {crashes: 0, hangs: 0, exceptions: 0}  # stability
 test_type: smoke
 guest_isa: x86-64
 outcome: pass

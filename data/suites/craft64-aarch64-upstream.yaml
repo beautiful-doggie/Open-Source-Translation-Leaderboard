@@ -1,21 +1,34 @@
 schema_version: 1
 id: craft64-aarch64-upstream
 version: c5f00583
+layer: project
+project_id: craft64
 status: active
 guest_isa: aarch64
 upstream_first: true
 workloads:
   - id: craft64-coremark
+    test_type: performance
+    required_metrics:
+      translated_iter_per_s: {unit: iter/s, direction: higher, native_key: native_iter_per_s}
     source_repository: https://github.com/Kingfish404/craft64
     upstream_ref: c5f00583259f782a2a4b86e96718df333f25b247; tests/coremark/Makefile
     expected_outcome: Run the official CoreMark Linux port; calibrate to at least 10 seconds by default, validate CRCs, and record translated/native results.
     license: UNKNOWN (upstream references official CoreMark)
   - id: craft64-embench-iot
+    test_type: performance
+    required_metrics:
+      translated_ms: {unit: ms, direction: lower, native_key: native_ms}
     source_repository: https://github.com/Kingfish404/craft64
     upstream_ref: c5f00583259f782a2a4b86e96718df333f25b247; tests/embench/Makefile
     expected_outcome: Run 19 Embench-IoT workloads at GSF=100; require a zero exit code for each self-check and report the geometric mean.
     license: UNKNOWN (upstream references FOSSI Embench-IoT)
   - id: craft64-unixbench
+    test_type: performance
+    required_metrics:
+      common9_index: {unit: index, direction: higher, native_key: native_common9_index}
+      binary10_index: {unit: index, direction: higher, native_key: native_binary10_index}
+      system12_index: {unit: index, direction: higher}
     source_repository: https://github.com/Kingfish404/craft64
     upstream_ref: c5f00583259f782a2a4b86e96718df333f25b247; tests/unixbench/Makefile
     expected_outcome: Use upstream UnixBench v6.0.1 with its 12-workload System Index, pinned compiler flags, and recorded single-/multi-copy metrics.

@@ -104,6 +104,21 @@
     "recorded_at": {
       "type": "string",
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "board_revision": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "gpu": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "gpu_driver": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     }
   }
 }

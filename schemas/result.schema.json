@@ -10,8 +10,6 @@
     "project_id",
     "platform_id",
     "environment_id",
-    "suite_id",
-    "suite_version",
     "project_version",
     "software",
     "test_type",
@@ -23,7 +21,9 @@
     "repeat_count",
     "result_source",
     "summary",
-    "evidence"
+    "evidence",
+    "driver",
+    "software_version"
   ],
   "properties": {
     "schema_version": {
@@ -66,7 +66,10 @@
         "smoke",
         "compatibility",
         "performance",
-        "stability"
+        "stability",
+        "build",
+        "install",
+        "launch"
       ]
     },
     "guest_isa": {
@@ -99,7 +102,7 @@
     },
     "repeat_count": {
       "type": "integer",
-      "minimum": 1
+      "minimum": 0
     },
     "result_source": {
       "enum": [
@@ -137,7 +140,8 @@
           },
           "url": {
             "type": "string",
-            "format": "uri"
+            "format": "uri",
+            "pattern": "^https?://[^\\s]+$"
           },
           "sha256": {
             "type": "string",
@@ -145,6 +149,164 @@
           }
         }
       }
+    },
+    "software_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "driver": {
+      "enum": [
+        "tool-driven",
+        "suite-driven"
+      ]
+    },
+    "workload_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "supersedes": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "run_mode": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "warmup_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "aggregation": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "driver": {
+                "const": "suite-driven"
+              }
+            }
+          },
+          {
+            "required": [
+              "suite_version"
+            ]
+          },
+          {
+            "required": [
+              "suite_id"
+            ]
+          },
+          {
+            "required": [
+              "workload_id"
+            ]
+          },
+          {
+            "required": [
+              "case_id"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "suite_id",
+          "suite_version"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "workload_id"
+            ]
+          },
+          {
+            "required": [
+              "case_id"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "enum": [
+              "pass",
+              "partial",
+              "fail"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "repeat_count": {
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "test_type": {
+            "const": "stability"
+          },
+          "outcome": {
+            "enum": [
+              "pass",
+              "partial",
+              "fail"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "metrics": {
+            "required": [
+              "crashes",
+              "hangs",
+              "exceptions"
+            ],
+            "properties": {
+              "crashes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "hangs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "exceptions": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

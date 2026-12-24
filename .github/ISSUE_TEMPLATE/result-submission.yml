@@ -28,8 +28,15 @@ body:
     id: software
     attributes:
       label: Software run
-      description: The guest software or benchmark executed through the translator, with version if known.
+      description: The guest software or benchmark executed through the translator, with its version. Use unknown only when unpublished.
       placeholder: For example, Firefox 128, 7-Zip 23.01, CoreMark
+    validations:
+      required: true
+  - type: input
+    id: binding
+    attributes:
+      label: Guest ISA and submission path
+      description: For suite-driven runs include suite ID, version and workload or case ID. Tool-driven applications may omit the suite.
     validations:
       required: true
   - type: dropdown
@@ -37,6 +44,9 @@ body:
     attributes:
       label: Test type
       options:
+        - Build
+        - Install
+        - Launch
         - Smoke
         - Compatibility
         - Performance

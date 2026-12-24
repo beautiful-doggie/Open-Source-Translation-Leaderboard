@@ -18,12 +18,18 @@ View the [K1/K3 leaderboard](https://beautiful-doggie.github.io/Open-Source-Tran
 
 CRaft64 has published CoreMark, Embench-IoT, and UnixBench data for SpacemiT K3. The records are in [`data/results/`](data/results/) and link to benchmark documents pinned to an upstream commit.
 
+Current active suites are `project` layer baselines. `shared` suites will be added once a common, versioned case list is approved for cross-tool comparison.
+
+Every project card has a **Submit result** link. [Tool-driven submissions](data/results/README.md) can document an extra application without changing suite coverage. [Suite-driven submissions](data/suites/README.md) use a fixed list of cases. The page shows compatibility, performance, stability, adaptation and application coverage separately. Only comparable shared workloads receive metric ranks. There is no overall score.
+
+Hosted checks build the site. The optional [K3 hardware workflow](workloads/k3-ci.md) collects evidence for review. K1 board results are still pending.
+
 ## Repository contents
 
 - [`data/projects/`](data/projects/): project profiles, guest ISAs, runtime models, and upstream sources.
 - [`data/platforms/`](data/platforms/): K1 and K3 platform definitions.
 - [`data/environments/`](data/environments/): board, OS, kernel, and toolchain records.
-- [`data/suites/`](data/suites/): versioned test-suite definitions.
+- [`data/suites/`](data/suites/): versioned test-suite definitions separated into `shared` and `project` layers.
 - [`data/results/`](data/results/): structured test results.
 - [`data/evidence/`](data/evidence/): evidence indexes, stable links, and SHA-256 checksums.
 - [`workloads/`](workloads/): upstream test references, run configurations, and minimal adapters by guest ISA.

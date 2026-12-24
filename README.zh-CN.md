@@ -18,12 +18,18 @@
 
 CRaft64 上游在 SpacemiT K3 上公开了 CoreMark、Embench-IoT 和 UnixBench 数据。对应记录位于 [`data/results/`](data/results/)，并链接到固定 commit 的上游 benchmark 文档。
 
+当前启用的测试集均为 `project` 层基线；`shared` 共享测试集将在同一赛道的公共用例清单确认后加入。
+
+每个项目卡片都有 **Submit result** 入口。[工具驱动](data/results/README.md)可直接提交应用运行记录，测试集外的应用不改变分母。[测试集驱动](data/suites/README.md)须绑定已发布版本和用例。页面分别展示兼容性、性能、稳定性、适配进度和应用覆盖。兼容性区分通过数/计划数、已测数/计划数和通过数/已测数。只有共享测试集内条件一致的性能指标才分别排名，不计算综合分。
+
+上游公开数据标记为 Upstream repository，开发者实测与真机 CI 结果经 PR 合并后标记为 Contributor。仓库校验与 [K3 真机采集](workloads/k3-ci.md)独立运行。K1 板端实测仍待开展。
+
 ## 仓库内容
 
 - [`data/projects/`](data/projects/)：进迭时空维护的软件档案、支持的来宾 ISA、运行形态及上游来源。
 - [`data/platforms/`](data/platforms/)：K1、K3 平台定义。
 - [`data/environments/`](data/environments/)：板卡、系统、内核和工具链环境记录。
-- [`data/suites/`](data/suites/)：版本化测试集定义。
+- [`data/suites/`](data/suites/)：版本化测试集定义，分为 `shared` 共享测试集和 `project` 项目自测集两层。
 - [`data/results/`](data/results/)：逐条保存的结构化测试结果。
 - [`data/evidence/`](data/evidence/)：测试证据索引、稳定链接和 SHA-256 校验信息。
 - [`workloads/`](workloads/)：按来宾 ISA 整理的上游测试引用、执行配置和必要适配说明。
