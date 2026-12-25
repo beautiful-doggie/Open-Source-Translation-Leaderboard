@@ -27,7 +27,7 @@ th:nth-child(6), td:nth-child(6) { width: 10%; }
 th, td { padding: 9px 10px; border-bottom: 1px solid #e5e7e9; overflow-wrap: anywhere; line-height: 1.5; vertical-align: top; }
 thead th { color: #4d5964; font-weight: 600; }
 tbody th { font-weight: 500; }
-.source-badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid currentColor; white-space: normal; overflow-wrap: anywhere; }
+.source-badge { font-size: 12px; font-weight: 600; white-space: normal; overflow-wrap: anywhere; }
 .source-upstream-repository { color: #075c9b; }
 .source-contributor { color: #177245; }
 .source-unknown { color: #4d5964; }
