@@ -90,6 +90,10 @@ def validate_repository(root: Path) -> list[str]:
         if suite["layer"] == "project" and suite["project_id"] not in projects:
             errors.append(f"{path}: unknown project '{suite['project_id']}'")
         ids = [w["id"] for w in suite["workloads"]]
+        for workload in suite["workloads"]:
+            rank_metric = workload.get("rank_metric")
+            if rank_metric and rank_metric not in workload.get("required_metrics", {}):
+                errors.append(f"{paths['suites', key]}: workload {workload['id']} rank_metric is not required")
         if len(set(ids)) != len(ids):
             errors.append(f"{path}: duplicate workload id")
 

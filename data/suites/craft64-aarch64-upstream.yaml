@@ -29,6 +29,7 @@ workloads:
       common9_index: {unit: index, direction: higher, native_key: native_common9_index}
       binary10_index: {unit: index, direction: higher, native_key: native_binary10_index}
       system12_index: {unit: index, direction: higher}
+    rank_metric: system12_index
     source_repository: https://github.com/Kingfish404/craft64
     upstream_ref: c5f00583259f782a2a4b86e96718df333f25b247; tests/unixbench/Makefile
     expected_outcome: Use upstream UnixBench v6.0.1 with its 12-workload System Index, pinned compiler flags, and recorded single-/multi-copy metrics.

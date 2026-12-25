@@ -59,17 +59,34 @@ class LeaderboardTests(unittest.TestCase):
             self.assertEqual(snapshot["counts"]["stability"],
                              dict(planned=1, measured=1, passed=0))
 
-    def test_ranks_only_comparable_shared_metrics_and_keeps_ties(self):
+    def test_ranks_complete_metrics_and_keeps_ties(self):
         a = run("p", "performance", metrics={"ms": 5, "fps": 2}, result_source="contributor")
         b = dict(a, id="b", project_id="felix86", result_source="upstream-repository",
                  metrics={"ms": 6, "fps": 3})
-        self.assertEqual(performance_ranks([a, b], suite("project")), {})
+        self.assertEqual(performance_ranks([a, b], suite("project")), {
+            "p": {"ms": (1, 2), "fps": (2, 2)}, "b": {"ms": (2, 2), "fps": (1, 2)}})
         self.assertEqual(performance_ranks([a, b], suite()), {
             "p": {"ms": (1, 2), "fps": (2, 2)}, "b": {"ms": (2, 2), "fps": (1, 2)}})
         self.assertEqual(performance_ranks([a, dict(b, metrics=a["metrics"])], suite())
                          ["b"]["ms"], (1, 2))
         for change in [dict(run_mode="interpreter"), dict(input_sha256="b"*64),
                        dict(environment_id="other"), dict(software_version="3"),
-                       dict(guest_isa="x86"), dict(platform_id="k1"), dict(outcome="fail"),
-                       dict(metrics={"ms": 1})]:
-            self.assertEqual(performance_ranks([a, {**b, **change}], suite()), {}, change)
+                       dict(guest_isa="x86"), dict(platform_id="k1")]:
+            ranks = performance_ranks([a, {**b, **change}], suite())
+            self.assertEqual(ranks["p"]["ms"], (1, 1), change)
+            self.assertEqual(ranks["b"]["ms"], (1, 1), change)
+        for change in [dict(outcome="fail"), dict(metrics={"ms": 1})]:
+            ranks = performance_ranks([a, {**b, **change}], suite())
+            self.assertEqual(ranks["p"]["ms"], (1, 1), change)
+            self.assertNotIn("b", ranks, change)
+
+    def test_single_complete_metric_is_rank_one_of_one(self):
+        row = run("p", "performance", metrics={"ms": 5, "fps": 2})
+        self.assertEqual(performance_ranks([row], suite()), {
+            "p": {"ms": (1, 1), "fps": (1, 1)}})
+
+    def test_rank_metric_limits_primary_rank(self):
+        suites = suite()
+        suites["test", "1"]["workloads"][6]["rank_metric"] = "ms"
+        row = run("p", "performance", metrics={"ms": 5, "fps": 2})
+        self.assertEqual(performance_ranks([row], suites), {"p": {"ms": (1, 1)}})

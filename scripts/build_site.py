@@ -91,9 +91,6 @@ def supporting_data_items(result, workload, ranks):
             continue
         label = METRIC_LABELS.get(key, key)
         item = f"{esc(label)} {format_number(value)} {esc(spec['unit'])}"
-        if key in ranks:
-            rank, size = ranks[key]
-            item += f' <strong>#{rank}/{size}</strong>'
         native = metrics.get(spec.get("native_key"))
         if isinstance(native, (int, float)):
             item += f" · native {format_number(native)}"
@@ -119,20 +116,40 @@ def supporting_data_cell(row, workload, ranks):
             + '<div class="evidence-links">' + " · ".join(links) + "</div>")
 
 
+def rank_cell(workload, ranks):
+    if not ranks:
+        return '<span class="rank-empty">—</span>'
+    grouped = {}
+    rank_metric = workload.get("rank_metric")
+    for metric in workload.get("required_metrics", {}):
+        if rank_metric and metric != rank_metric:
+            continue
+        if metric not in ranks:
+            continue
+        rank, size = ranks[metric]
+        label = METRIC_LABELS.get(metric, metric)
+        grouped.setdefault((rank, size), []).append(label)
+    entries = []
+    for (rank, size), labels in grouped.items():
+        medal = {1: "🥇", 2: "🥈", 3: "🥉"}.get(rank, "🏅")
+        title = f'{", ".join(labels)}: {rank} of {size}'
+        entries.append(
+            f'<span class="rank-entry rank-{rank}" title="{esc(title)}">'
+            f'<span class="rank-medal" aria-hidden="true">{medal}</span><strong>{rank}</strong></span>'
+        )
+    return "".join(entries) if entries else '<span class="rank-empty">—</span>'
+
+
 def result_rows(results, suites, ranks):
     rows = []
     for result in results:
         kind = result["test_type"]
         status = result["outcome"]
         source, source_class = result_source_label(result["result_source"])
-        path_label = "Run a test suite" if result.get("contribution_path") == "test-suite" else "Share an app run"
         workload = {}
-        binding = ""
         if case_id(result):
             suite = suites[result["suite_id"], result["suite_version"]]
             workload = next(w for w in suite["workloads"] if w["id"] == case_id(result))
-            binding = (f'<small>{esc(suite["layer"])} · {esc(suite["id"])} '
-                       f'@ {esc(suite["version"])}<br>{esc(case_id(result))}</small>')
         details = [
             f'{esc(result["guest_isa"])} · {esc(result["project_version"])}',
             f'{esc(result["environment_id"])} · {esc(result["tested_at"])} · {esc(result["tester"])}',
@@ -146,14 +163,15 @@ def result_rows(results, suites, ranks):
                 details.append(f"{esc(key)} = {esc(value)}")
         rows.append(
             "<tr>"
-            f'<th scope="row">{esc(result["software"])}<small>Version {esc(result.get("software_version", "unknown"))}</small></th>'
-            f'<td>{esc(kind.title())}<small>{path_label}</small>{binding}</td>'
-            f'<td class="result-cell"><span class="outcome-badge outcome-{esc(status)}">'
+            f'<th scope="row">{esc(result["software"])}</th>'
+            f'<td class="rank-cell" data-label="Rank">{rank_cell(workload, ranks.get(result["id"], {}))}</td>'
+            f'<td data-label="Type">{esc(kind.title())}</td>'
+            f'<td class="result-cell" data-label="Result"><span class="outcome-badge outcome-{esc(status)}">'
             f'{esc(OUTCOME_LABELS[status])}</span> · Runs {esc(result["repeat_count"])}'
             f'<p class="result-summary">{esc(result["summary"])}</p>'
             f'<details><summary>Run details</summary>{"<br>".join(details)}</details></td>'
-            f'<td class="supporting-data">{supporting_data_cell(result, workload, ranks.get(result["id"], {}))}</td>'
-            f'<td><span class="source-badge {source_class}">{esc(source)}</span></td>'
+            f'<td class="supporting-data" data-label="Supporting data">{supporting_data_cell(result, workload, ranks.get(result["id"], {}))}</td>'
+            f'<td data-label="Source"><span class="source-badge {source_class}">{esc(source)}</span></td>'
             "</tr>"
         )
     return "\n".join(rows)
@@ -171,15 +189,7 @@ def dimension_summary(snapshot):
             else:
                 value = f"{m}/{p} measured · {n}/{p} passed"
         cells.append(f'<div><dt>{dimension.title()}</dt><dd>{value}</dd></div>')
-    missing = ""
-    if snapshot["missing"]:
-        missing = '<small>Untested · ' + esc(", ".join(snapshot["missing"])) + "</small>"
-    return (
-        f'<div class="snapshot"><small>{esc(snapshot["guest_isa"])} · '
-        f'{esc(snapshot["layer"])} · {esc(snapshot["suite_id"])} @ {esc(snapshot["suite_version"])}'
-        f' · Project version {esc(snapshot["project_version"])}</small>'
-        f'<dl>{"".join(cells)}</dl>{missing}</div>'
-    )
+    return f'<div class="snapshot"><dl>{"".join(cells)}</dl></div>'
 
 
 REPOSITORY = "https://github.com/beautiful-doggie/Open-Source-Translation-Leaderboard"
@@ -191,19 +201,6 @@ def project_panel(project, platform_id, results, suites, ranks):
             if row["project_id"] == project_id and row["platform_id"] == platform_id]
     name = esc(project["name"])
     guest = ", ".join(project["guest_isa"])
-    stage = project[f"{platform_id}_stage"].replace("-", " ").capitalize()
-    applications = set()
-    for row in rows:
-        if row["outcome"] in ("blocked", "untested"):
-            continue
-        if case_id(row):
-            suite = suites[row["suite_id"], row["suite_version"]]
-            workload = next(w for w in suite["workloads"] if w["id"] == case_id(row))
-            if not workload.get("application"):
-                continue
-        elif row["test_type"] in ("build", "install", "smoke"):
-            continue
-        applications.add((row["software"], row.get("software_version"), row["guest_isa"]))
     summaries = "".join(dimension_summary(s) for s in snapshots(rows, suites))
     if not summaries:
         summaries = '<dl>' + "".join(
@@ -213,7 +210,7 @@ def project_panel(project, platform_id, results, suites, ranks):
     if rows:
         content = (
             '<div class="table-wrap"><table><thead><tr>'
-            "<th>Software</th><th>Type</th><th>Result</th><th>Supporting data</th><th>Source</th>"
+            "<th>Software</th><th>Rank</th><th>Type</th><th>Result</th><th>Supporting data</th><th>Source</th>"
             f"</tr></thead><tbody>{result_rows(rows, suites, ranks)}</tbody></table></div>"
         )
     else:
@@ -228,7 +225,6 @@ def project_panel(project, platform_id, results, suites, ranks):
         f'<p>{esc(guest)} → RV64 · {esc(project["maintenance_status"])} upstream</p></div>'
         f'<a class="submit" href="{REPOSITORY}/blob/main/CONTRIBUTING.md#submit-test-results">'
         'Submit result ↗</a></div>'
-        f'<p class="stage">Local adaptation · {esc(stage)} <span>Applications tested · {len(applications)}</span></p>'
         f'{summaries}{content}</article>'
     )
 
@@ -258,14 +254,13 @@ def build_site(root: Path, output_dir: Path) -> Path:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Translation results</title>
+  <title>SpacemiT Open-Source Translation Leaderboard</title>
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/site.js" defer></script>
 </head>
 <body>
   <main>
-    <h1>Platform results</h1>
-    <p class="intro">SpacemiT · RISC-V translation leaderboard</p>
+    <h1>SpacemiT Open-Source Translation Leaderboard</h1>
     <div class="platform-switch" role="tablist" aria-label="Select platform"><button type="button" role="tab" id="tab-k1" aria-controls="panel-k1" aria-selected="false" data-platform-button="k1">K1</button><button type="button" role="tab" id="tab-k3" aria-controls="panel-k3" aria-selected="true" data-platform-button="k3">K3</button></div>
     {''.join(platform_sections)}
   </main>

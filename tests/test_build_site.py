@@ -24,13 +24,11 @@ class BuildSiteTests(unittest.TestCase):
 
         self.assertEqual(html.count("Submit result"), html.count('class="project-card"'))
         self.assertIn("3/3 measured · 3/3 passed", html)
-        self.assertIn("Run a test suite", html)
-        self.assertIn("craft64-aarch64-upstream @ c5f00583", html)
         self.assertIn("native 13,731.02", html)
         self.assertIn("10,304.45", html)
         self.assertIn("95.85", html)
         self.assertIn("75.0%", html)
-        self.assertIn("<th>Software</th>", html)
+        self.assertIn("<th>Software</th><th>Rank</th>", html)
         self.assertIn("CoreMark", html)
         self.assertIn("<th>Source</th>", html)
         self.assertIn("Upstream repository", html)
@@ -74,7 +72,7 @@ class BuildSiteTests(unittest.TestCase):
             "UnixBench v6.0.1; one copy",
         ):
             self.assertNotIn(removed, html)
-        self.assertIn("Platform results", html)
+        self.assertIn("SpacemiT Open-Source Translation Leaderboard", html)
         self.assertIn("Select platform", html)
 
     def test_renders_non_performance_application_result(self):
@@ -113,9 +111,7 @@ class BuildSiteTests(unittest.TestCase):
 
             html = build_site(root, root / "output").read_text(encoding="utf-8")
 
-        self.assertIn("Applications tested · 1", html)
         self.assertIn("Firefox", html)
-        self.assertIn("Share an app run", html)
         self.assertIn("Compatibility", html)
         self.assertIn("Partial", html)
         self.assertIn("Renders pages and opens menus; video playback fails.", html)
@@ -228,12 +224,9 @@ class BuildSiteTests(unittest.TestCase):
             self.assertEqual(validate_repository(root), [])
             page = build_site(root, root / "output").read_text()
             self.assertNotIn("Old measurement", page)
-            self.assertIn("Run a test suite", page)
-            self.assertIn("time 9 ms <strong>#2/2", page)
-            self.assertIn("time 6 ms <strong>#1/2", page)
+            self.assertIn('title="time: 2 of 2"', page)
+            self.assertIn('title="time: 1 of 2"', page)
             self.assertIn("0/2 passed · 1/2 tested · 0/1 passed among tested", page)
-            self.assertIn("Untested · second", page)
-            self.assertIn("Applications tested · 1", page)
 
     def test_writes_assets_to_requested_output_directory(self):
         with tempfile.TemporaryDirectory() as directory:

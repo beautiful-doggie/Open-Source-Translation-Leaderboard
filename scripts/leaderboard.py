@@ -76,21 +76,20 @@ def performance_ranks(rows, suites):
         if row["test_type"] != "performance" or not case_id(row):
             continue
         suite = suites[row["suite_id"], row["suite_version"]]
-        if suite["layer"] != "shared":
-            continue
         workload = next(w for w in suite["workloads"] if w["id"] == case_id(row))
         if not has_measurement(row, workload):
             continue
-        group = tuple(row[k] for k in (
+        group = tuple(row.get(k) for k in (
             "platform_id", "guest_isa", "suite_id", "suite_version", "environment_id",
             "software", "software_version", "run_mode", "input_sha256"))
+        rank_metric = workload.get("rank_metric")
         for metric, spec in workload["required_metrics"].items():
+            if rank_metric and metric != rank_metric:
+                continue
             groups[group, case_id(row), metric, spec["direction"]].append(row)
 
     ranks = {}
     for (_, _, metric, direction), entries in groups.items():
-        if len({r["project_id"] for r in entries}) < 2:
-            continue
         entries.sort(key=lambda r: r["metrics"][metric], reverse=direction == "higher")
         previous = None
         for position, row in enumerate(entries, 1):

@@ -20,7 +20,7 @@ CRaft64 has published CoreMark, Embench-IoT, and UnixBench data for SpacemiT K3.
 
 Current active suites are `project` layer baselines. `shared` suites will be added once a common, versioned case list is approved for cross-tool comparison.
 
-Every project card has a **Submit result** link. Choose the path that matches what you have ready. [Share an app run](data/results/README.md) to report software you have run on K1 or K3, with observed behavior and evidence. [Run a test suite](data/suites/README.md) to follow a published, versioned case list and contribute comparable results. Only comparable shared workloads receive metric ranks, with no overall score.
+Every project card has a **Submit result** link. Choose the path that matches what you have ready. [Share an app run](data/results/README.md) to report software you have run on K1 or K3, with observed behavior and evidence. [Run a test suite](data/suites/README.md) to follow a published, versioned case list and contribute comparable results. Complete performance measurements receive a medal and metric rank within matching records. UnixBench uses its System12 index as the primary rank, while Common9 and Binary10 remain supporting data. A single eligible record receives the gold medal and first place; the page has no overall score.
 
 Hosted checks build the site. The optional [K3 hardware workflow](workloads/k3-ci.md) collects evidence for review. K1 board results are still pending.
 

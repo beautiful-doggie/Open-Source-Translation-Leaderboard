@@ -20,7 +20,7 @@ CRaft64 上游在 SpacemiT K3 上公开了 CoreMark、Embench-IoT 和 UnixBench 
 
 当前启用的测试集均为 `project` 层基线；`shared` 共享测试集将在同一赛道的公共用例清单确认后加入。
 
-每个项目卡片都有 **Submit result** 入口。根据手头已有的测试选择参与方式。[分享应用运行结果（Share an app run）](data/results/README.md)可记录在 K1/K3 上运行过的软件、实际效果和证据。[运行测试集（Run a test suite）](data/suites/README.md)则按已发布的固定版本用例提交可比较的结果。页面分别展示兼容性、性能、稳定性、适配进度和应用覆盖。兼容性区分通过数/计划数、已测数/计划数和通过数/已测数。只有条件一致的共享测试集 workload 才会按指标分别排名，不设综合分。
+每个项目卡片都有 **Submit result** 入口。根据手头已有的测试选择参与方式。[分享应用运行结果（Share an app run）](data/results/README.md)可记录在 K1/K3 上运行过的软件、实际效果和证据。[运行测试集（Run a test suite）](data/suites/README.md)则按已发布的固定版本用例提交可比较的结果。页面分别展示兼容性、性能、稳定性、适配进度和应用覆盖。兼容性区分通过数/计划数、已测数/计划数和通过数/已测数。完整的性能测试会在条件一致的记录中显示奖牌和名次。UnixBench 使用 System12 指数作为主排名，Common9 和 Binary10 保留为辅助数据。只有一条符合条件的记录时获得金牌并列为第一名，不设综合分。
 
 上游公开数据标记为 Upstream repository，开发者实测与真机 CI 结果经 PR 合并后标记为 Contributor。仓库校验与 [K3 真机采集](workloads/k3-ci.md)独立运行。K1 板端实测仍待开展。
 
